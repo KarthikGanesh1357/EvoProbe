@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "C1": {
+      "checks": {
+        "coverage": true,
+        "migration": {
+          "false_negative_rate": false,
+          "false_positive_rate": false,
+          "precision": true,
+          "recall": false
+        },
+        "mutation": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": true,
+          "recall": false
+        },
+        "selection": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": false,
+          "recall": false
+        }
+      },
+      "eligible": false
+    },
+    "C2": {
+      "checks": {
+        "coverage": true,
+        "migration": {
+          "false_negative_rate": false,
+          "false_positive_rate": false,
+          "precision": true,
+          "recall": false
+        },
+        "mutation": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": true,
+          "recall": false
+        },
+        "selection": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": false,
+          "recall": false
+        }
+      },
+      "eligible": false
+    },
+    "C3": {
+      "checks": {
+        "coverage": true,
+        "migration": {
+          "false_negative_rate": false,
+          "false_positive_rate": false,
+          "precision": true,
+          "recall": false
+        },
+        "mutation": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": true,
+          "recall": false
+        },
+        "selection": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": false,
+          "recall": false
+        }
+      },
+      "eligible": false
+    },
+    "C4": {
+      "checks": {
+        "coverage": true,
+        "migration": {
+          "false_negative_rate": false,
+          "false_positive_rate": false,
+          "precision": true,
+          "recall": false
+        },
+        "mutation": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": true,
+          "recall": false
+        },
+        "selection": {
+          "false_negative_rate": false,
+          "false_positive_rate": true,
+          "precision": false,
+          "recall": false
+        }
+      },
+      "eligible": false
+    }
+  },
+  "ranking": [],
+  "selected_candidate": null,
+  "status": "none_eligible"
+}

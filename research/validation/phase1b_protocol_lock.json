@@ -1,0 +1,21 @@
+{
+  "calibrated_at": "2026-12-10T12:12:42.060886+00:00",
+  "calibration_results_sha256": "fe791dae877b11dad049304554bcf7f4e28e43c192727fd71a2d88a6d3732975",
+  "code_sha256": {
+    "backend\\src\\evoprobe\\inference\\combined.py": "62aa408eeb451dcec1e8fd26d864b37c536da492465ff8fff8b46508ecce3cf1",
+    "backend\\src\\evoprobe\\validation\\phase1b_validation.py": "350b90e5a17d3bac162f50cb528760e27b9de348dfd68063ea75625d48a0f30b"
+  },
+  "created_at": "2026-12-10T12:10:41.148593+00:00",
+  "document_sha256": {
+    "research\\validation\\phase1b_candidate_priors.md": "09c529caca4d49f5d9d520865331286cc448101cbebd4a43853ec2c7af3bb8a9",
+    "research\\validation\\phase1b_preregistration.md": "a4f24da01fd004b44648cb7aec870c52eccec8cb90d8885c4a8e76f98c0ecbdf",
+    "research\\validation\\phase1b_prior_calibration_protocol.md": "c2e3a460927f40e5d55f445d4970767214124f2bbce7b504a8dde988ce4bf278",
+    "research\\validation\\phase1b_scenario_matrix.md": "9837a48ccda8291566ac8d40f65ff0632de0444cac4d61219bd1ef64960251b0"
+  },
+  "model_version": "combined_mechanism-0.1",
+  "prior_predictive_sha256": "d56882db95b88c4a215f632f15c8bea6531204caafab96d957a162f3bee1bcf7",
+  "protocol": "phase1b",
+  "scenario_manifest_sha256": "3f63874b5f7f497e7bdd88a723c2e504afde5a5fce946255f3e61fbd42ad25ad",
+  "selection_sha256": "29d8f83c4b88a99bd70540462b583bc083a94692d408495531054ba8e8b83388",
+  "status": "calibrated_no_candidate"
+}
