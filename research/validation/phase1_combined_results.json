@@ -1,0 +1,2138 @@
+[
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3
+    },
+    "coverage_trials": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3
+    },
+    "description": "Mutation plus drift, with selection and migration disabled.",
+    "expected_active": [
+      "mutation"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_counts": {
+      "migration": 3,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 0,
+      "selection": 3
+    },
+    "mean_all_off_posterior": 0.0028554927211548995,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 75.09653064746925,
+    "mean_joint_recovery_posterior": 0.010905832909566355,
+    "mean_max_posterior": 0.031058502306044743,
+    "mean_nearest_marginal_mass": {
+      "backward_mutation_rate": 0.2631173612938811,
+      "forward_mutation_rate": 0.2631173612938811
+    },
+    "mean_true_signature_posterior": 0.029125029300608934,
+    "name": "mutation_drift",
+    "replicates": [
+      {
+        "all_off_posterior": 0.004369386585544808,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 84.79048501650365,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00027200410923984336,
+          "mean_frequency": 0.29629629629629606,
+          "polymorphism_probability": 0.9997279958907601,
+          "variance": 0.012473055065647637
+        },
+        "joint_recovery_posterior": 0.011778735887509356,
+        "max_posterior": 0.03396791104970204,
+        "mechanism_probabilities": {
+          "migration": 0.8398162879185993,
+          "mutation": 0.8631119662518993,
+          "selection": 0.8081373042696502
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.3039991799926565,
+          "forward_mutation_rate": 0.3039991799926565
+        },
+        "posterior_entropy": 4.440183331508345,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_drift",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.029640555786110807
+      },
+      {
+        "all_off_posterior": 0.002818164467878924,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 73.5268076493882,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.008863418733358344,
+        "max_posterior": 0.03639081710492044,
+        "mechanism_probabilities": {
+          "migration": 0.8840067993306384,
+          "mutation": 0.864067926007197,
+          "selection": 0.8035339276301948
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.3057216319577511,
+          "forward_mutation_rate": 0.3057216319577511
+        },
+        "posterior_entropy": 4.29765006964465,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_drift",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.021321004320215338
+      },
+      {
+        "all_off_posterior": 0.001378927110040967,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 66.97229927651588,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00736047107023071,
+          "mean_frequency": 0.1851851851851853,
+          "polymorphism_probability": 0.9926395289297693,
+          "variance": 0.009026553008034531
+        },
+        "joint_recovery_posterior": 0.012075344107831365,
+        "max_posterior": 0.022816778763511743,
+        "mechanism_probabilities": {
+          "migration": 0.8153016125453522,
+          "mutation": 0.8225871100618429,
+          "selection": 0.7954852414372798
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.17963127193123565,
+          "forward_mutation_rate": 0.17963127193123565
+        },
+        "posterior_entropy": 4.204279090265491,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_drift",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.03641352779550066
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.02,
+      "forward_mutation_rate": 0.02,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.0,
+      "source_frequency": 0.0
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "selection_coefficient": 3
+    },
+    "coverage_trials": {
+      "selection_coefficient": 3
+    },
+    "description": "Selection acting on standing variation represented by the initial state.",
+    "expected_active": [
+      "selection"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_counts": {
+      "migration": 1,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 0
+    },
+    "mean_all_off_posterior": 0.059512346459823666,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 27.064741611123385,
+    "mean_joint_recovery_posterior": 0.06631884800069522,
+    "mean_max_posterior": 0.11339557066068447,
+    "mean_nearest_marginal_mass": {
+      "selection_coefficient": 0.19072803816626124
+    },
+    "mean_true_signature_posterior": 0.2447017335361822,
+    "name": "standing_selection",
+    "replicates": [
+      {
+        "all_off_posterior": 0.0033156803531801944,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 60.174002068446185,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 8.441528469040024e-05,
+          "mean_frequency": 0.3333333333333328,
+          "polymorphism_probability": 0.9999155847153096,
+          "variance": 0.01329365079365076
+        },
+        "joint_recovery_posterior": 0.002331251966957057,
+        "max_posterior": 0.04127806497403886,
+        "mechanism_probabilities": {
+          "migration": 0.8942237070078686,
+          "mutation": 0.8289874600469609,
+          "selection": 0.7976027070572941
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.1306537525020663
+        },
+        "posterior_entropy": 4.097240399708543,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "standing_selection",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.012572299861339961
+      },
+      {
+        "all_off_posterior": 0.08441937380782098,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 10.40643139302659,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation"
+        ],
+        "initial_state": {
+          "boundary_probability": 6.333690662990031e-07,
+          "mean_frequency": 0.5185185185185186,
+          "polymorphism_probability": 0.9999993666309337,
+          "variance": 0.014934842249657132
+        },
+        "joint_recovery_posterior": 0.13185958039507553,
+        "max_posterior": 0.1616385998300893,
+        "mechanism_probabilities": {
+          "migration": 0.012697553570821774,
+          "mutation": 0.5578665733008664,
+          "selection": 0.8063629126086493
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.29976450503605084
+        },
+        "posterior_entropy": 2.3424240181905107,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "standing_selection",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.35226017726712405
+      },
+      {
+        "all_off_posterior": 0.09080198521846981,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 10.613791371897376,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00027200410923984336,
+          "mean_frequency": 0.29629629629629606,
+          "polymorphism_probability": 0.9997279958907601,
+          "variance": 0.012473055065647637
+        },
+        "joint_recovery_posterior": 0.0647657116400531,
+        "max_posterior": 0.13727004717792526,
+        "mechanism_probabilities": {
+          "migration": 0.010005394203454622,
+          "mutation": 0.5354535861886032,
+          "selection": 0.8025371666540595
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.14176585696066654
+        },
+        "posterior_entropy": 2.3621542282767187,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "standing_selection",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.36927272348008255
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.0,
+      "forward_mutation_rate": 0.0,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.03,
+      "source_frequency": 0.0
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3,
+      "migration_rate": 3,
+      "source_frequency": 3
+    },
+    "coverage_trials": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3,
+      "migration_rate": 3,
+      "source_frequency": 3
+    },
+    "description": "Mutation and migration acting together with drift.",
+    "expected_active": [
+      "mutation",
+      "migration"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 3
+    },
+    "mean_all_off_posterior": 0.0014750119676198738,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 51.1832747426123,
+    "mean_joint_recovery_posterior": 0.015294323323658147,
+    "mean_max_posterior": 0.06358269542931162,
+    "mean_nearest_marginal_mass": {
+      "backward_mutation_rate": 0.327338174671495,
+      "forward_mutation_rate": 0.48192333823739136,
+      "migration_rate": 0.5114799216170353,
+      "source_frequency": 0.9101563883058711
+    },
+    "mean_true_signature_posterior": 0.13496296560113039,
+    "name": "mutation_migration_drift",
+    "replicates": [
+      {
+        "all_off_posterior": 0.0020535118086203244,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 66.0180708870802,
+        "false_negatives": [],
+        "false_positives": [
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.022560998520718304,
+        "max_posterior": 0.027643101558563643,
+        "mechanism_probabilities": {
+          "migration": 0.8952396007128757,
+          "mutation": 0.8564772570250304,
+          "selection": 0.7937293825126898
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.44251874523058254,
+          "forward_mutation_rate": 0.36578342528124147,
+          "migration_rate": 0.49209257773281795,
+          "source_frequency": 0.8684741152982578
+        },
+        "posterior_entropy": 4.189928505869082,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "mutation_migration_drift",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.15757065690396735
+      },
+      {
+        "all_off_posterior": 0.001980130236388387,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 58.51267106478956,
+        "false_negatives": [],
+        "false_positives": [
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.013782527350731473,
+        "max_posterior": 0.0319943686729444,
+        "mechanism_probabilities": {
+          "migration": 0.8941058282941609,
+          "mutation": 0.7444469919842642,
+          "selection": 0.7958510406028748
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.3654937738487829,
+          "forward_mutation_rate": 0.4730534434680996,
+          "migration_rate": 0.38895423261411155,
+          "source_frequency": 0.8924112319355898
+        },
+        "posterior_entropy": 4.06924333018166,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "mutation_migration_drift",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.13372801724717695
+      },
+      {
+        "all_off_posterior": 0.0003913938578509103,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.01
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.01
+          ],
+          "migration_rate": [
+            0.05,
+            0.1
+          ],
+          "source_frequency": [
+            0.8,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 29.019082275967143,
+        "false_negatives": [],
+        "false_positives": [
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.020743145743153345,
+          "mean_frequency": 0.14814814814814797,
+          "polymorphism_probability": 0.9792568542568466,
+          "variance": 0.007549480697628858
+        },
+        "joint_recovery_posterior": 0.009539444099524667,
+        "max_posterior": 0.13111061605642685,
+        "mechanism_probabilities": {
+          "migration": 0.9695973849441674,
+          "mutation": 0.6944937303259657,
+          "selection": 0.8292578848776935
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.1740020049351196,
+          "forward_mutation_rate": 0.6069331459628331,
+          "migration_rate": 0.6533929545041763,
+          "source_frequency": 0.9695838176837657
+        },
+        "posterior_entropy": 3.3679536231092415,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "mutation_migration_drift",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.11359022265224686
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.01,
+      "forward_mutation_rate": 0.01,
+      "migration_rate": 0.1,
+      "selection_coefficient": 0.0,
+      "source_frequency": 0.8
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3,
+      "migration_rate": 3,
+      "selection_coefficient": 3,
+      "source_frequency": 3
+    },
+    "coverage_trials": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3,
+      "migration_rate": 3,
+      "selection_coefficient": 3,
+      "source_frequency": 3
+    },
+    "description": "Standing variation plus mutation, migration, selection and drift.",
+    "expected_active": [
+      "mutation",
+      "migration",
+      "selection"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 3
+    },
+    "false_positive_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_positive_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "mean_all_off_posterior": 0.001104786341007171,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 53.70349205261973,
+    "mean_joint_recovery_posterior": 0.022974366624197936,
+    "mean_max_posterior": 0.03941277070595465,
+    "mean_nearest_marginal_mass": {
+      "backward_mutation_rate": 0.3853835630765443,
+      "forward_mutation_rate": 0.4612168876587641,
+      "migration_rate": 0.46154530942078825,
+      "selection_coefficient": 0.26296863366479545,
+      "source_frequency": 0.8879016359811603
+    },
+    "mean_true_signature_posterior": 0.5353558722181068,
+    "name": "all_components",
+    "replicates": [
+      {
+        "all_off_posterior": 0.0015566028671276898,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "selection_coefficient": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 62.54262931707638,
+        "false_negatives": [],
+        "false_positives": [],
+        "initial_state": {
+          "boundary_probability": 2.5177662285515932e-05,
+          "mean_frequency": 0.3703703703703698,
+          "polymorphism_probability": 0.9999748223377145,
+          "variance": 0.013950127376053362
+        },
+        "joint_recovery_posterior": 0.007583969146102432,
+        "max_posterior": 0.030287960750533766,
+        "mechanism_probabilities": {
+          "migration": 0.8387594483815541,
+          "mutation": 0.7892685229948825,
+          "selection": 0.7946101546051543
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.43866437142258863,
+          "forward_mutation_rate": 0.42268056688053735,
+          "migration_rate": 0.2672139981403227,
+          "selection_coefficient": 0.2183650323911444,
+          "source_frequency": 0.8307019952604092
+        },
+        "posterior_entropy": 4.135848393312184,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "all_components",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.5038627737353748
+      },
+      {
+        "all_off_posterior": 0.0008931366490837141,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "selection_coefficient": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 53.77101973869365,
+        "false_negatives": [],
+        "false_positives": [],
+        "initial_state": {
+          "boundary_probability": 6.333690662990028e-07,
+          "mean_frequency": 0.48148148148148134,
+          "polymorphism_probability": 0.9999993666309337,
+          "variance": 0.01493484224965716
+        },
+        "joint_recovery_posterior": 0.013918263027597692,
+        "max_posterior": 0.0405294836684365,
+        "mechanism_probabilities": {
+          "migration": 0.8670643976392743,
+          "mutation": 0.7258007264451903,
+          "selection": 0.799409707234218
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.3501863024021165,
+          "forward_mutation_rate": 0.49558435098354076,
+          "migration_rate": 0.36186382369115877,
+          "selection_coefficient": 0.27670776880898107,
+          "source_frequency": 0.8662624025291032
+        },
+        "posterior_entropy": 3.98473465546775,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "all_components",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.4766208818505398
+      },
+      {
+        "all_off_posterior": 0.000864619506810109,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true,
+          "migration_rate": true,
+          "selection_coefficient": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "migration_rate": [
+            0.05,
+            0.1
+          ],
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ],
+          "source_frequency": [
+            0.8,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 44.79682710208913,
+        "false_negatives": [],
+        "false_positives": [],
+        "initial_state": {
+          "boundary_probability": 0.00736047107023071,
+          "mean_frequency": 0.1851851851851853,
+          "polymorphism_probability": 0.9926395289297693,
+          "variance": 0.009026553008034531
+        },
+        "joint_recovery_posterior": 0.047420867698893684,
+        "max_posterior": 0.047420867698893684,
+        "mechanism_probabilities": {
+          "migration": 0.9676279835686555,
+          "mutation": 0.8084124009018601,
+          "selection": 0.8007347082436064
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.36730001540492785,
+          "forward_mutation_rate": 0.46538574511221414,
+          "migration_rate": 0.7555581064308834,
+          "selection_coefficient": 0.29383309979426087,
+          "source_frequency": 0.9667405101539684
+        },
+        "posterior_entropy": 3.802137313298747,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "all_components",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.01,
+          "forward_mutation_rate": 0.01,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.6255839610684055
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.01,
+      "forward_mutation_rate": 0.01,
+      "migration_rate": 0.1,
+      "selection_coefficient": 0.03,
+      "source_frequency": 0.8
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {},
+    "coverage_trials": {},
+    "description": "All process mechanisms disabled; drift only.",
+    "expected_active": [],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_positive_counts": {
+      "migration": 2,
+      "mutation": 3,
+      "selection": 3
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 3
+    },
+    "mean_all_off_posterior": 0.037140745137685734,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 49.82982698433429,
+    "mean_joint_recovery_posterior": 0.037140745137685734,
+    "mean_max_posterior": 0.0581462600352054,
+    "mean_nearest_marginal_mass": {},
+    "mean_true_signature_posterior": 0.037140745137685734,
+    "name": "drift_only",
+    "replicates": [
+      {
+        "all_off_posterior": 0.011718956686813938,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {},
+        "credible_intervals": {},
+        "effective_parameterizations": 56.16898038492783,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.020743145743153345,
+          "mean_frequency": 0.14814814814814797,
+          "polymorphism_probability": 0.9792568542568466,
+          "variance": 0.007549480697628858
+        },
+        "joint_recovery_posterior": 0.011718956686813938,
+        "max_posterior": 0.04140962942545968,
+        "mechanism_probabilities": {
+          "migration": 0.7124678488952028,
+          "mutation": 0.6956685588551521,
+          "selection": 0.8036718116413161
+        },
+        "nearest_marginal_mass": {},
+        "posterior_entropy": 4.0283646540728,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "drift_only",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.011718956686813938
+      },
+      {
+        "all_off_posterior": 0.09495867073713163,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {},
+        "credible_intervals": {},
+        "effective_parameterizations": 12.128069210960472,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.39393939393939914,
+          "mean_frequency": 0.03703703703703646,
+          "polymorphism_probability": 0.6060606060606009,
+          "variance": 0.0021335488928081315
+        },
+        "joint_recovery_posterior": 0.09495867073713163,
+        "max_posterior": 0.10414585379302527,
+        "mechanism_probabilities": {
+          "migration": 0.025201792535559975,
+          "mutation": 0.5172036616779482,
+          "selection": 0.7987433055128285
+        },
+        "nearest_marginal_mass": {},
+        "posterior_entropy": 2.495522535592215,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "drift_only",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.09495867073713163
+      },
+      {
+        "all_off_posterior": 0.00474460798911164,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {},
+        "credible_intervals": {},
+        "effective_parameterizations": 81.19243135711457,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.00474460798911164,
+        "max_posterior": 0.02888329688713124,
+        "mechanism_probabilities": {
+          "migration": 0.7685892594532981,
+          "mutation": 0.8528917993826262,
+          "selection": 0.8059439812154628
+        },
+        "nearest_marginal_mass": {},
+        "posterior_entropy": 4.396822032935569,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "drift_only",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.00474460798911164
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.0,
+      "forward_mutation_rate": 0.0,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.0,
+      "source_frequency": 0.0
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3
+    },
+    "coverage_trials": {
+      "backward_mutation_rate": 3,
+      "forward_mutation_rate": 3
+    },
+    "description": "Mutation plus drift, with selection and migration disabled.",
+    "expected_active": [
+      "mutation"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_counts": {
+      "migration": 3,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 0,
+      "selection": 3
+    },
+    "mean_all_off_posterior": 0.004491710379056779,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 74.90217278109331,
+    "mean_joint_recovery_posterior": 0.01824274154610852,
+    "mean_max_posterior": 0.025340519179055266,
+    "mean_nearest_marginal_mass": {
+      "backward_mutation_rate": 0.2727875013065341,
+      "forward_mutation_rate": 0.2727875013065341
+    },
+    "mean_true_signature_posterior": 0.04738433243257966,
+    "name": "mutation_only",
+    "replicates": [
+      {
+        "all_off_posterior": 0.004578651795466093,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 74.09189470984028,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.011111950478233941,
+        "max_posterior": 0.02326538587265922,
+        "mechanism_probabilities": {
+          "migration": 0.8291073579704177,
+          "mutation": 0.8504216901477751,
+          "selection": 0.7934769650227868
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.26741891037297216,
+          "forward_mutation_rate": 0.26741891037297216
+        },
+        "posterior_entropy": 4.30530614318621,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_only",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.03094838232818235
+      },
+      {
+        "all_off_posterior": 0.0030199669931859,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 75.18371600620038,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00736047107023071,
+          "mean_frequency": 0.1851851851851853,
+          "polymorphism_probability": 0.9926395289297693,
+          "variance": 0.009026553008034531
+        },
+        "joint_recovery_posterior": 0.01603345001431082,
+        "max_posterior": 0.02450039567835821,
+        "mechanism_probabilities": {
+          "migration": 0.8073508078160218,
+          "mutation": 0.8723430176962073,
+          "selection": 0.796013129309623
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.2956156838266353,
+          "forward_mutation_rate": 0.2956156838266353
+        },
+        "posterior_entropy": 4.319934665036349,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_only",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.03756758432380451
+      },
+      {
+        "all_off_posterior": 0.005876512348518344,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "backward_mutation_rate": true,
+          "forward_mutation_rate": true
+        },
+        "credible_intervals": {
+          "backward_mutation_rate": [
+            0.0,
+            0.02
+          ],
+          "forward_mutation_rate": [
+            0.0,
+            0.02
+          ]
+        },
+        "effective_parameterizations": 75.43090762723928,
+        "false_negatives": [],
+        "false_positives": [
+          "migration",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.027582824145780796,
+        "max_posterior": 0.028255775986148368,
+        "mechanism_probabilities": {
+          "migration": 0.6155898135730123,
+          "mutation": 0.8609370894396196,
+          "selection": 0.7997144969468386
+        },
+        "nearest_marginal_mass": {
+          "backward_mutation_rate": 0.2553279097199949,
+          "forward_mutation_rate": 0.2553279097199949
+        },
+        "posterior_entropy": 4.323217106502139,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "mutation_only",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.02,
+          "forward_mutation_rate": 0.02,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.07363703064575212
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.02,
+      "forward_mutation_rate": 0.02,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.0,
+      "source_frequency": 0.0
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "migration_rate": 3,
+      "source_frequency": 3
+    },
+    "coverage_trials": {
+      "migration_rate": 3,
+      "source_frequency": 3
+    },
+    "description": "Migration plus drift, with mutation and selection disabled.",
+    "expected_active": [
+      "migration"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 3,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_positive_counts": {
+      "migration": 0,
+      "mutation": 3,
+      "selection": 3
+    },
+    "false_positive_trials": {
+      "migration": 0,
+      "mutation": 3,
+      "selection": 3
+    },
+    "mean_all_off_posterior": 0.0041919790012817015,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 48.625779723651014,
+    "mean_joint_recovery_posterior": 0.025316351638629362,
+    "mean_max_posterior": 0.06724487313381315,
+    "mean_nearest_marginal_mass": {
+      "migration_rate": 0.5207987948324012,
+      "source_frequency": 0.864921905625004
+    },
+    "mean_true_signature_posterior": 0.04029082205039188,
+    "name": "migration_only",
+    "replicates": [
+      {
+        "all_off_posterior": 0.002989022135063427,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 73.47116139530047,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00027200410923984336,
+          "mean_frequency": 0.29629629629629606,
+          "polymorphism_probability": 0.9997279958907601,
+          "variance": 0.012473055065647637
+        },
+        "joint_recovery_posterior": 0.00974619809193771,
+        "max_posterior": 0.029509088394943758,
+        "mechanism_probabilities": {
+          "migration": 0.8623583294694812,
+          "mutation": 0.8591576974027162,
+          "selection": 0.7988898656757529
+        },
+        "nearest_marginal_mass": {
+          "migration_rate": 0.33665543765174893,
+          "source_frequency": 0.7880316809337767
+        },
+        "posterior_entropy": 4.296892967255992,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "migration_only",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.024818482754735968
+      },
+      {
+        "all_off_posterior": 0.009425080099700368,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "migration_rate": [
+            0.0,
+            0.1
+          ],
+          "source_frequency": [
+            0.0,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 38.62368129476533,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.002533932664232409,
+          "mean_frequency": 0.22222222222222265,
+          "polymorphism_probability": 0.9974660673357676,
+          "variance": 0.010339506172839505
+        },
+        "joint_recovery_posterior": 0.02618880442808767,
+        "max_posterior": 0.0783244452247648,
+        "mechanism_probabilities": {
+          "migration": 0.820647149036053,
+          "mutation": 0.669349486261556,
+          "selection": 0.8227399489733155
+        },
+        "nearest_marginal_mass": {
+          "migration_rate": 0.42075278586977344,
+          "source_frequency": 0.8206343189390409
+        },
+        "posterior_entropy": 3.6538655933992352,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "migration_only",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.04951138418747118
+      },
+      {
+        "all_off_posterior": 0.00016183476908130997,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "migration_rate": true,
+          "source_frequency": true
+        },
+        "credible_intervals": {
+          "migration_rate": [
+            0.05,
+            0.1
+          ],
+          "source_frequency": [
+            0.8,
+            0.8
+          ]
+        },
+        "effective_parameterizations": 33.782496480887225,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "selection"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.05681818181818304,
+          "mean_frequency": 0.11111111111111098,
+          "polymorphism_probability": 0.943181818181817,
+          "variance": 0.00590828924162257
+        },
+        "joint_recovery_posterior": 0.040014052395862705,
+        "max_posterior": 0.0939010857817309,
+        "mechanism_probabilities": {
+          "migration": 0.9862030604749719,
+          "mutation": 0.7552334071299447,
+          "selection": 0.8148472692440054
+        },
+        "nearest_marginal_mass": {
+          "migration_rate": 0.8049881609756812,
+          "source_frequency": 0.9860997170021945
+        },
+        "posterior_entropy": 3.519942812760402,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "scenario_name": "migration_only",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.1,
+          "selection_coefficient": 0.0,
+          "source_frequency": 0.8
+        },
+        "true_signature_posterior": 0.04654259920896849
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.0,
+      "forward_mutation_rate": 0.0,
+      "migration_rate": 0.1,
+      "selection_coefficient": 0.0,
+      "source_frequency": 0.8
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": null,
+    "coverage_counts": {
+      "selection_coefficient": 3
+    },
+    "coverage_trials": {
+      "selection_coefficient": 3
+    },
+    "description": "Selection plus drift, with mutation and migration disabled.",
+    "expected_active": [
+      "selection"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_counts": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 0
+    },
+    "mean_all_off_posterior": 0.004027306706338174,
+    "mean_confounder_signature_posterior": null,
+    "mean_effective_parameterizations": 69.27331606020023,
+    "mean_joint_recovery_posterior": 0.006866911598124908,
+    "mean_max_posterior": 0.043331503845023156,
+    "mean_nearest_marginal_mass": {
+      "selection_coefficient": 0.23327071294610482
+    },
+    "mean_true_signature_posterior": 0.016922149649465215,
+    "name": "selection_only",
+    "replicates": [
+      {
+        "all_off_posterior": 0.0028195439975712265,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 74.5944974394522,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.020743145743153345,
+          "mean_frequency": 0.14814814814814797,
+          "polymorphism_probability": 0.9792568542568466,
+          "variance": 0.007549480697628858
+        },
+        "joint_recovery_posterior": 0.0030815891901995866,
+        "max_posterior": 0.04494588124719544,
+        "mechanism_probabilities": {
+          "migration": 0.862703590379823,
+          "mutation": 0.8885651356724416,
+          "selection": 0.8008099046670151
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.2301938173607882
+        },
+        "posterior_entropy": 4.312066743623997,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "selection_only",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.0105167052943371
+      },
+      {
+        "all_off_posterior": 0.005486035663824575,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 53.15808217430409,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.020743145743153345,
+          "mean_frequency": 0.14814814814814797,
+          "polymorphism_probability": 0.9792568542568466,
+          "variance": 0.007549480697628858
+        },
+        "joint_recovery_posterior": 0.012779689263814878,
+        "max_posterior": 0.05147433700772708,
+        "mechanism_probabilities": {
+          "migration": 0.8200408640651936,
+          "mutation": 0.7154887822186573,
+          "selection": 0.8017298022937324
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.28986746702155597
+        },
+        "posterior_entropy": 3.9732701567139133,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "selection_only",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.025928457319026245
+      },
+      {
+        "all_off_posterior": 0.003776340457618722,
+        "confounder_signature_posterior": null,
+        "confounder_trajectory_max_abs_difference": null,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 80.06736856684442,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.0008446442268267392,
+          "mean_frequency": 0.25925925925925963,
+          "polymorphism_probability": 0.9991553557731733,
+          "variance": 0.011488340192043825
+        },
+        "joint_recovery_posterior": 0.004739456340360259,
+        "max_posterior": 0.033574293280146966,
+        "mechanism_probabilities": {
+          "migration": 0.8423896638944732,
+          "mutation": 0.8560298383432228,
+          "selection": 0.8049203671318813
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.1797508544559704
+        },
+        "posterior_entropy": 4.382868387386198,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "selection_only",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.014321286335032298
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.0,
+      "forward_mutation_rate": 0.0,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.03,
+      "source_frequency": 0.0
+    }
+  },
+  {
+    "confounder_trajectory_max_abs_difference": 0.03481623207536888,
+    "coverage_counts": {
+      "selection_coefficient": 3
+    },
+    "coverage_trials": {
+      "selection_coefficient": 3
+    },
+    "description": "Selection-only data with a pre-registered mutation-only confounder.",
+    "expected_active": [
+      "selection"
+    ],
+    "false_negative_counts": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 0
+    },
+    "false_negative_trials": {
+      "migration": 0,
+      "mutation": 0,
+      "selection": 3
+    },
+    "false_positive_counts": {
+      "migration": 2,
+      "mutation": 3,
+      "selection": 0
+    },
+    "false_positive_trials": {
+      "migration": 3,
+      "mutation": 3,
+      "selection": 0
+    },
+    "mean_all_off_posterior": 0.035711494922758096,
+    "mean_confounder_signature_posterior": 0.068773323940142,
+    "mean_effective_parameterizations": 57.06842673569721,
+    "mean_joint_recovery_posterior": 0.03119767178699047,
+    "mean_max_posterior": 0.055526734829706416,
+    "mean_nearest_marginal_mass": {
+      "selection_coefficient": 0.21159566899734786
+    },
+    "mean_true_signature_posterior": 0.1422019179626641,
+    "name": "confounded_selection_mutation",
+    "replicates": [
+      {
+        "all_off_posterior": 0.00638317708386517,
+        "confounder_signature_posterior": 0.03885373296493595,
+        "confounder_trajectory_max_abs_difference": 0.03481623207536888,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 80.66582148142794,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 8.441528469040024e-05,
+          "mean_frequency": 0.3333333333333328,
+          "polymorphism_probability": 0.9999155847153096,
+          "variance": 0.01329365079365076
+        },
+        "joint_recovery_posterior": 0.004813501987907233,
+        "max_posterior": 0.0243385734248522,
+        "mechanism_probabilities": {
+          "migration": 0.784959056145745,
+          "mutation": 0.8476161161836993,
+          "selection": 0.7976650336866757
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.22156506801990175
+        },
+        "posterior_entropy": 4.390314959930728,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "confounded_selection_mutation",
+        "seed": 11,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.023536269952430633
+      },
+      {
+        "all_off_posterior": 0.09465542141878204,
+        "confounder_signature_posterior": 0.10233281962335916,
+        "confounder_trajectory_max_abs_difference": 0.03481623207536888,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 11.254041538950139,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.020743145743153345,
+          "mean_frequency": 0.14814814814814797,
+          "polymorphism_probability": 0.9792568542568466,
+          "variance": 0.007549480697628858
+        },
+        "joint_recovery_posterior": 0.07941791958773346,
+        "max_posterior": 0.11563995113660856,
+        "mechanism_probabilities": {
+          "migration": 0.01512999245431567,
+          "mutation": 0.519860483141277,
+          "selection": 0.8001662688482568
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.16741299206633012
+        },
+        "posterior_entropy": 2.4207273120430295,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "confounded_selection_mutation",
+        "seed": 12,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.3785377674729542
+      },
+      {
+        "all_off_posterior": 0.006095886265627086,
+        "confounder_signature_posterior": 0.06513341923213088,
+        "confounder_trajectory_max_abs_difference": 0.03481623207536888,
+        "coverage": {
+          "selection_coefficient": true
+        },
+        "credible_intervals": {
+          "selection_coefficient": [
+            -0.03,
+            0.03
+          ]
+        },
+        "effective_parameterizations": 79.28541718671353,
+        "false_negatives": [],
+        "false_positives": [
+          "mutation",
+          "migration"
+        ],
+        "initial_state": {
+          "boundary_probability": 0.00027200410923984336,
+          "mean_frequency": 0.29629629629629606,
+          "polymorphism_probability": 0.9997279958907601,
+          "variance": 0.012473055065647637
+        },
+        "joint_recovery_posterior": 0.009361593785330706,
+        "max_posterior": 0.02660167992765848,
+        "mechanism_probabilities": {
+          "migration": 0.6569340029982468,
+          "mutation": 0.8541773783178176,
+          "selection": 0.8016751497794415
+        },
+        "nearest_marginal_mass": {
+          "selection_coefficient": 0.24580894690581176
+        },
+        "posterior_entropy": 4.373054217489496,
+        "projected_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "scenario_name": "confounded_selection_mutation",
+        "seed": 13,
+        "true_parameters": {
+          "backward_mutation_rate": 0.0,
+          "forward_mutation_rate": 0.0,
+          "migration_rate": 0.0,
+          "selection_coefficient": 0.03,
+          "source_frequency": 0.0
+        },
+        "true_signature_posterior": 0.024531716462607468
+      }
+    ],
+    "seeds": [
+      11,
+      12,
+      13
+    ],
+    "true_parameters": {
+      "backward_mutation_rate": 0.0,
+      "forward_mutation_rate": 0.0,
+      "migration_rate": 0.0,
+      "selection_coefficient": 0.03,
+      "source_frequency": 0.0
+    }
+  }
+]

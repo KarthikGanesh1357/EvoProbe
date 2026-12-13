@@ -1,0 +1,653 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvoProbe — Simulation Configuration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-950': '#071426',
+        'midnight-900': '#0B1C33',
+        'midnight-800': '#10243B',
+        'midnight-700': '#16304E',
+        'midnight-border': '#224166',
+        'navy-sidebar': '#071426',
+        'navy-sidebar-surface': '#10243B',
+        'navy-sidebar-hover': '#16304E',
+        'navy-sidebar-border': '#1F3B5C',
+        'on-navy-sidebar': '#F8FAFC',
+        'on-navy-sidebar-muted': '#94A3B8',
+        'cyan-300': '#67E8F9',
+        'cyan-400': '#22D3EE',
+        'cyan-500': '#06B6D4',
+        'teal-bright': '#20D6C2',
+        'teal-50': '#0C2D36',
+        'teal-100': '#134E4A',
+        'teal-300': '#20D6C2',
+        'teal-500': '#14B8A6',
+        'teal-700': '#0F766E',
+        'amber-300': '#FCD34D',
+        'amber-400': '#FBBF24',
+        'amber-500': '#F59E0B',
+        'orange-100': '#2D1A0E',
+        'orange-300': '#FB923C',
+        'orange-500': '#F59E0B',
+        'orange-700': '#EA580C',
+        'slate-100': '#F8FAFC',
+        'slate-200': '#E2E8F0',
+        'slate-300': '#CBD5E1',
+        'slate-500': '#94A3B8',
+        'slate-700': '#334155',
+        'slate-900': '#071426',
+        'light-primary': '#20D6C2',
+        'light-on-primary': '#071426',
+        'light-primary-container': '#14B8A6',
+        'light-on-primary-container': '#071426',
+        'light-secondary': '#16304E',
+        'light-on-secondary': '#F8FAFC',
+        'light-secondary-container': '#10243B',
+        'light-on-secondary-container': '#E2E8F0',
+        'light-tertiary': '#FBBF24',
+        'light-on-tertiary': '#071426',
+        'light-tertiary-container': '#2D1A0E',
+        'light-on-tertiary-container': '#FCD34D',
+        'light-error': '#F87171',
+        'light-on-error': '#071426',
+        'light-error-container': '#450A0A',
+        'light-on-error-container': '#FECACA',
+        'light-background': '#071426',
+        'light-on-background': '#F8FAFC',
+        'light-surface': '#071426',
+        'light-surface-dim': '#050E1B',
+        'light-surface-bright': '#16304E',
+        'light-surface-container-lowest': '#10243B',
+        'light-surface-container-low': '#0D1E33',
+        'light-surface-container': '#152C47',
+        'light-surface-container-high': '#1B3554',
+        'light-surface-container-highest': '#224166',
+        'light-on-surface': '#F8FAFC',
+        'light-surface-variant': '#16304E',
+        'light-on-surface-variant': '#CBD5E1',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#224166',
+        'light-inverse-surface': '#F8FAFC',
+        'light-inverse-on-surface': '#071426',
+        'light-inverse-primary': '#0F766E',
+        'dark-primary': '#20D6C2',
+        'dark-on-primary': '#071426',
+        'dark-primary-container': '#14B8A6',
+        'dark-on-primary-container': '#071426',
+        'dark-secondary': '#16304E',
+        'dark-on-secondary': '#F8FAFC',
+        'dark-secondary-container': '#10243B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#FBBF24',
+        'dark-on-tertiary': '#071426',
+        'dark-tertiary-container': '#2D1A0E',
+        'dark-on-tertiary-container': '#FCD34D',
+        'dark-error': '#F87171',
+        'dark-on-error': '#071426',
+        'dark-error-container': '#450A0A',
+        'dark-on-error-container': '#FECACA',
+        'dark-background': '#071426',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#071426',
+        'dark-surface-dim': '#050E1B',
+        'dark-surface-bright': '#16304E',
+        'dark-surface-container-lowest': '#10243B',
+        'dark-surface-container-low': '#0D1E33',
+        'dark-surface-container': '#152C47',
+        'dark-surface-container-high': '#1B3554',
+        'dark-surface-container-highest': '#224166',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#16304E',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#224166',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#071426',
+        'dark-inverse-primary': '#0F766E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Reddit Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Reddit+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes evoprobe-microscope-pan {
+      0%, 100% { transform: scale(1.03) translate3d(0px, 0px, 0px); filter: brightness(0.96) contrast(1.04); }
+      35% { transform: scale(1.08) translate3d(-8px, -4px, 0px); filter: brightness(1.02) contrast(1.06); }
+      70% { transform: scale(1.06) translate3d(6px, 3px, 0px); filter: brightness(0.99) contrast(1.05); }
+    }
+    @keyframes evoprobe-phase-sweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(300%); }
+    }
+    @keyframes evoprobe-locus-pulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    .evoprobe-microscope-img {
+      animation: evoprobe-microscope-pan 14s ease-in-out infinite;
+      will-change: transform;
+    }
+    .evoprobe-phase-bar {
+      animation: evoprobe-phase-sweep 7s linear infinite;
+    }
+    .evoprobe-helix-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: evoprobe-locus-pulse 4.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .evoprobe-microscope-img, .evoprobe-phase-bar, .evoprobe-helix-node { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-midnight-950 text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Dark Midnight-Navy Sidebar -->
+    <aside class="w-full lg:w-[260px] shrink-0 bg-midnight-950 text-on-navy-sidebar border-b lg:border-b-0 lg:border-r border-navy-sidebar-border flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl p-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-midnight-800 border border-midnight-border flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17C8 17 9 7 13 7C17 7 16 14 20 14" stroke="#20D6C2" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M4 10C8 10 10 18 14 18C17.5 18 18 11 20 11" stroke="#67E8F9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"></path>
+              <circle cx="13" cy="7" r="2.2" fill="#F59E0B"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-navy-sidebar tracking-tight" data-design-text-token="headline-md">EvoProbe</span>
+            <span class="font-body text-body-sm text-on-navy-sidebar-muted" data-design-text-token="body-sm">Evolutionary Surveillance</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace navigation" class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm pb-gutter-xs font-label text-label-sm uppercase text-on-navy-sidebar-muted" data-design-text-token="label-sm">Surveillance Workflow</span>
+          <a href="SimulationConfiguration.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-midnight-800 border-l-2 border-teal-bright text-on-navy-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-teal-bright" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Simulation configuration</span>
+          </a>
+          <a href="../analysis-results/AnalysisResults.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-navy-sidebar-muted hover:bg-midnight-800 hover:text-on-navy-sidebar font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Analysis results</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Run Provenance Footer in Sidebar -->
+      <div class="p-gutter-lg border-t border-navy-sidebar-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-navy-sidebar-muted" data-design-text-token="label-sm">Active Run</span>
+          <span class="font-mono text-mono-sm text-teal-bright tabular-nums" data-design-text-token="mono-sm">EP-2026-0419</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs text-body-sm">
+          <div class="flex flex-col bg-midnight-800 rounded px-gutter-sm py-gutter-xs border border-navy-sidebar-border">
+            <span class="font-label text-label-sm text-on-navy-sidebar-muted" data-design-text-token="label-sm">Seed</span>
+            <span class="font-mono text-mono-sm text-on-navy-sidebar tabular-nums" data-design-text-token="mono-sm">4207</span>
+          </div>
+          <div class="flex flex-col bg-midnight-800 rounded px-gutter-sm py-gutter-xs border border-navy-sidebar-border">
+            <span class="font-label text-label-sm text-on-navy-sidebar-muted" data-design-text-token="label-sm">Pop. Ne</span>
+            <span class="font-mono text-mono-sm text-on-navy-sidebar tabular-nums" data-design-text-token="mono-sm">500</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col bg-midnight-950">
+      <!-- Prominent Midnight-Navy Hero Overview with Looping 3D Bacterial Division Visualization -->
+      <header class="bg-gradient-to-br from-midnight-950 via-midnight-900 to-midnight-800 text-on-navy-sidebar border-b border-midnight-border px-gutter-xl py-gutter-lg">
+        <div class="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <!-- Left: Title, Scientific Context & DNA Variant Motif -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-midnight-800 text-teal-bright border border-midnight-border">
+                <span class="material-symbols-outlined text-body-md text-teal-bright" aria-hidden="true">science</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Demonstration run — simulated data</span>
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-on-navy-sidebar" data-design-text-token="headline-lg">Simulation configuration</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-xl" data-design-text-token="body-md">
+                Specify the generating evolutionary hypothesis, population parameters, and binomial observation schedule for adaptive resistance surveillance.
+              </p>
+            </div>
+
+            <!-- Conceptual DNA & Variant Locus Motif -->
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <svg width="180" height="36" viewBox="0 0 180 36" fill="none" role="img" aria-label="Conceptual DNA double-strand with highlighted genetic variant locus">
+                <g stroke="#224166" stroke-width="1.2" stroke-linecap="round">
+                  <line x1="20" y1="8" x2="20" y2="28"></line>
+                  <line x1="42" y1="6" x2="42" y2="30"></line>
+                  <line x1="64" y1="10" x2="64" y2="26"></line>
+                  <line x1="86" y1="26" x2="86" y2="10"></line>
+                  <line x1="108" y1="30" x2="108" y2="6"></line>
+                  <line x1="130" y1="28" x2="130" y2="8"></line>
+                  <line x1="152" y1="10" x2="152" y2="26"></line>
+                </g>
+                <path d="M 6,18 C 22,4 46,4 64,18 C 82,32 106,32 124,18 C 142,4 162,4 174,18" stroke="#20D6C2" stroke-width="1.8" stroke-linecap="round"></path>
+                <path d="M 6,18 C 22,32 46,32 64,18 C 82,4 106,4 124,18 C 142,32 162,32 174,18" stroke="#67E8F9" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.75"></path>
+                <circle cx="42" cy="6" r="2.2" fill="#67E8F9"></circle>
+                <circle cx="108" cy="30" r="2.2" fill="#20D6C2"></circle>
+                <circle cx="152" cy="10" r="6" fill="#F59E0B" fill-opacity="0.24" class="evoprobe-helix-node"></circle>
+                <circle cx="152" cy="10" r="2.8" fill="#F59E0B" stroke="#071426" stroke-width="1"></circle>
+              </svg>
+              <span class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">Conceptual genetic variation motif</span>
+            </div>
+          </div>
+
+          <!-- Right: Looping Animated 3D Bacterial Cell Division Viewport -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-md overflow-hidden border border-midnight-border bg-midnight-950 h-[210px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2c6TpYt26MmjcNYx3SAPjrSCfdvu2QWk8zWE87guptLkTSROKnc1FcwUasQny32I8plUKT3ZLkifHpAu6pHpFx3-14URjc4CjeAGVUIU8yesKxfaSEYNB0zZZUmWqFrJq7z9REBAcAbWnD4FCC9H_4cBP49vbdktpFT5K8KZSCBOve-GmJ7q-SDLrmJ2KYwGi9SD4cR7fgDYcwa00w8cL1itYPR3d3l8muriVDiW06qAhZ0TXJsFnDApF-Q5At3MK7Q" alt="Conceptual 3D microscopic visualization of bacterial binary fission with internal DNA coils and an amber-highlighted genetic variant locus" class="w-full h-full object-cover evoprobe-microscope-img">
+              <div class="absolute inset-0 bg-gradient-to-t from-midnight-950/90 via-transparent to-midnight-950/30 pointer-events-none"></div>
+              <div class="absolute top-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-sm pointer-events-none">
+                <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded bg-midnight-950/80 border border-midnight-border font-mono text-mono-sm text-cyan-300" data-design-text-token="mono-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-bright"></span>
+                  Cryo-EM Conceptual Loop
+                </span>
+                <span class="px-gutter-sm py-0.5 rounded bg-midnight-950/80 border border-midnight-border font-mono text-mono-sm text-amber-300" data-design-text-token="mono-sm">Variant locus</span>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 px-gutter-md py-gutter-sm flex flex-col gap-1 pointer-events-none">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-slate-200" data-design-text-token="label-sm">Binary fission &amp; allele segregation</span>
+                  <span class="font-mono text-mono-sm text-slate-400" data-design-text-token="mono-sm">Conceptual model</span>
+                </div>
+                <div class="w-full h-1 rounded-full bg-midnight-800 overflow-hidden">
+                  <div class="w-1/3 h-full bg-gradient-to-r from-teal-bright to-amber-400 rounded-full evoprobe-phase-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Section 1: Generating Hypothesis -->
+        <section aria-labelledby="hypothesis-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="hypothesis-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Generating hypothesis</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Select the underlying evolutionary mechanism used to simulate allele-frequency trajectories for model comparison.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-md" id="hypothesis-grid">
+            <!-- Drift -->
+            <div role="button" tabindex="0" data-hypothesis="drift" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="hypothesis-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Genetic drift</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">M1</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Neutral Wright-Fisher sampling variance without directional fitness effects.
+              </p>
+            </div>
+
+            <!-- Selection (Active Default) -->
+            <div role="button" tabindex="0" aria-pressed="true" data-hypothesis="selection" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="hypothesis-card bg-teal-50 border-2 border-light-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Positive selection</h3>
+                <span class="font-mono text-mono-sm text-light-primary shrink-0" data-design-text-token="mono-sm">M2</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Directional fitness advantage (s &gt; 0) accelerating resistance spread.
+              </p>
+            </div>
+
+            <!-- Mutation -->
+            <div role="button" tabindex="0" data-hypothesis="mutation" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="hypothesis-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recurrent mutation</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">M3</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                De novo forward and backward transition rates between wild-type and variant.
+              </p>
+            </div>
+
+            <!-- Migration -->
+            <div role="button" tabindex="0" data-hypothesis="migration" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="hypothesis-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">External migration</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">M4</span>
+              </header>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Continuous gene flow from an external reservoir with fixed allele frequency.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Core Parameters & Conditional Evolutionary Parameters -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left 7 cols: Population, Horizon & Seed -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="xl:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Population &amp; simulation horizon</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Core Wright-Fisher demographic parameters and deterministic random seed.
+              </p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- Population size -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Population size (N<sub>e</sub>)</span>
+                <input type="number" value="500" min="50" max="10000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Effective haploid population size</span>
+              </label>
+
+              <!-- Initial allele copies -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Initial allele copies (i<sub>0</sub>)</span>
+                <input type="number" value="15" min="1" max="500" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Initial frequency p<sub>0</sub> = 0.030 (15 / 500)</span>
+              </label>
+
+              <!-- Generations -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Total generations (T)</span>
+                <input type="number" value="60" min="20" max="200" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Discrete surveillance window (t = 0 to 60)</span>
+              </label>
+
+              <!-- Random seed -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Random seed</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant pointer-events-none" aria-hidden="true">casino</span>
+                  <input type="number" value="4207" inputmode="numeric" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fixed PRNG seed for reproducible inference</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Right 5 cols: Conditional Evolutionary Parameters -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="xl:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg h-full">
+            <header class="flex flex-col items-start gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+              <div class="w-full flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Conditional parameters</h2>
+                <span id="cond-badge" class="inline-flex items-center shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">M2 · Selection</span>
+              </div>
+              <p id="cond-subtitle" class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">
+                Parameters active for Positive selection (M2)
+              </p>
+            </header>
+
+            <!-- Selection panel (visible by default) -->
+            <div id="panel-selection" class="cond-panel flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Selection coefficient (s)</span>
+                <input type="number" step="0.005" value="0.085" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Relative fitness advantage per generation (s &gt; 0)</span>
+              </label>
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Prior specification</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">s ~ Uniform(0.010, 0.250) · Haploid multiplicative</span>
+              </div>
+            </div>
+
+            <!-- Drift panel (hidden) -->
+            <div id="panel-drift" class="cond-panel hidden flex flex-col gap-gutter-md">
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Zero-parameter neutral baseline</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Genetic drift (M1) fixes s = 0, μ = 0, and m = 0. Allele-frequency variance is governed solely by effective population size N<sub>e</sub>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mutation panel (hidden) -->
+            <div id="panel-mutation" class="cond-panel hidden flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Forward mutation rate (μ<sub>01</sub>)</span>
+                <input type="number" step="0.00001" value="0.00012" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Wild-type to resistant variant per generation</span>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Backward mutation rate (μ<sub>10</sub>)</span>
+                <input type="number" step="0.00001" value="0.00002" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Reversion rate per generation</span>
+              </label>
+            </div>
+
+            <!-- Migration panel (hidden) -->
+            <div id="panel-migration" class="cond-panel hidden flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Migration rate (m)</span>
+                <input type="number" step="0.005" value="0.025" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Fraction of population replaced each generation</span>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Source frequency (p<sub>src</sub>)</span>
+                <input type="number" step="0.05" value="0.450" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Resistant allele frequency in external reservoir</span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <!-- Section 3: Observation Schedule & Sample Sizes -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Observation schedule &amp; sample sizes</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Completed surveillance timepoints (t = 0–30, N = 280 isolates) and candidate future generations for EIG evaluation (t = 35–60, n<sub>next</sub> = 80).
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">4 observed · 6 candidate</span>
+            </div>
+          </header>
+
+          <!-- Schedule Table -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant bg-light-surface-container-lowest">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Timepoint</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-sm">Generation (t<sub>k</sub>)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-light-on-surface-variant text-right">
+                    <span data-design-text-token="label-sm">Sample size (n<sub>k</sub>)</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Baseline sample</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">0</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">60</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">Observed</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Follow-up 1</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">10</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">60</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">Observed</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Follow-up 2</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">20</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">80</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">Observed</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Current horizon</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">30</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">80</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-teal-50 text-light-primary border border-teal-300 font-label text-label-sm" data-design-text-token="label-sm">Observed</span>
+                  </td>
+                </tr>
+                <tr class="bg-light-surface-container-low">
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md font-medium text-light-on-surface" data-design-text-token="body-md">Candidate EIG grid</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">35, 40, 45, 50, 55, 60</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface text-right" data-design-text-token="mono-md">80</td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-orange-100 text-light-tertiary border border-orange-300 font-label text-label-sm" data-design-text-token="label-sm">Candidate window</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Next step: Evaluate Bayesian model evidence across M1–M4 and rank future sampling times by Expected Information Gain.
+            </span>
+            <div class="flex items-center gap-gutter-md">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Reset defaults</span>
+              </button>
+              <a href="../analysis-results/AnalysisResults.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg">Run surveillance analysis</span>
+              </a>
+            </div>
+          </footer>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.hypothesis-card');
+      var panels = document.querySelectorAll('.cond-panel');
+      var condSubtitle = document.getElementById('cond-subtitle');
+      var condBadge = document.getElementById('cond-badge');
+
+      var meta = {
+        drift: { label: 'M1 · Drift', subtitle: 'Parameters active for Genetic drift (M1)' },
+        selection: { label: 'M2 · Selection', subtitle: 'Parameters active for Positive selection (M2)' },
+        mutation: { label: 'M3 · Mutation', subtitle: 'Parameters active for Recurrent mutation (M3)' },
+        migration: { label: 'M4 · Migration', subtitle: 'Parameters active for External migration (M4)' }
+      };
+
+      function selectHypothesis(key) {
+        cards.forEach(function (card) {
+          var isMatch = card.getAttribute('data-hypothesis') === key;
+          card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            card.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant');
+            card.classList.add('bg-teal-50', 'border-2', 'border-light-primary');
+          } else {
+            card.classList.remove('bg-teal-50', 'border-2', 'border-light-primary');
+            card.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant');
+          }
+        });
+
+        panels.forEach(function (panel) {
+          if (panel.id === 'panel-' + key) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        if (meta[key]) {
+          condSubtitle.textContent = meta[key].subtitle;
+          condBadge.textContent = meta[key].label;
+        }
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectHypothesis(card.getAttribute('data-hypothesis'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectHypothesis(card.getAttribute('data-hypothesis'));
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

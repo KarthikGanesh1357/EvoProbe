@@ -1,0 +1,183 @@
+{
+  "candidates": {
+    "C1": {
+      "active_count_distribution": {
+        "0": 0.421875,
+        "1": 0.421875,
+        "2": 0.140625,
+        "3": 0.015625
+      },
+      "mechanism_probabilities": {
+        "migration": 0.25,
+        "mutation": 0.25,
+        "selection": 0.25
+      },
+      "minimum_weight": 0.000244140625,
+      "pattern_probabilities": {
+        "000": 0.421875,
+        "001": 0.140625,
+        "010": 0.140625,
+        "011": 0.046875,
+        "100": 0.140625,
+        "101": 0.046875,
+        "110": 0.046875,
+        "111": 0.015625
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.435,
+      "predictive_final_frequency_mean": 0.323625,
+      "predictive_observation_frequency_mean": 0.3254000000000001,
+      "weight_sum": 1.0
+    },
+    "C2": {
+      "active_count_distribution": {
+        "0": 0.375,
+        "1": 0.375,
+        "2": 0.1875,
+        "3": 0.0625
+      },
+      "mechanism_probabilities": {
+        "migration": 0.3125,
+        "mutation": 0.3125,
+        "selection": 0.3125
+      },
+      "minimum_weight": 0.0009765625,
+      "pattern_probabilities": {
+        "000": 0.375,
+        "001": 0.125,
+        "010": 0.125,
+        "011": 0.0625,
+        "100": 0.125,
+        "101": 0.0625,
+        "110": 0.0625,
+        "111": 0.0625
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.42,
+      "predictive_final_frequency_mean": 0.324125,
+      "predictive_observation_frequency_mean": 0.327,
+      "weight_sum": 1.0
+    },
+    "C3": {
+      "active_count_distribution": {
+        "0": 0.5000000000000002,
+        "1": 0.2999999999999997,
+        "2": 0.15000000000000002,
+        "3": 0.05
+      },
+      "mechanism_probabilities": {
+        "migration": 0.24999999999999994,
+        "mutation": 0.24999999999999994,
+        "selection": 0.24999999999999994
+      },
+      "minimum_weight": 0.0007812500000000002,
+      "pattern_probabilities": {
+        "000": 0.5000000000000002,
+        "001": 0.0999999999999999,
+        "010": 0.0999999999999999,
+        "011": 0.05000000000000001,
+        "100": 0.0999999999999999,
+        "101": 0.05000000000000001,
+        "110": 0.05000000000000001,
+        "111": 0.05
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.485,
+      "predictive_final_frequency_mean": 0.34025000000000005,
+      "predictive_observation_frequency_mean": 0.336,
+      "weight_sum": 0.9999999999999998
+    },
+    "C4": {
+      "active_count_distribution": {
+        "0": 0.5000000000000002,
+        "1": 0.2999999999999997,
+        "2": 0.15000000000000002,
+        "3": 0.05
+      },
+      "mechanism_probabilities": {
+        "migration": 0.24999999999999992,
+        "mutation": 0.24999999999999992,
+        "selection": 0.24999999999999994
+      },
+      "minimum_weight": 0.0005208333333333334,
+      "pattern_probabilities": {
+        "000": 0.5000000000000002,
+        "001": 0.0999999999999999,
+        "010": 0.0999999999999999,
+        "011": 0.05000000000000001,
+        "100": 0.0999999999999999,
+        "101": 0.05000000000000001,
+        "110": 0.05000000000000001,
+        "111": 0.05
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.475,
+      "predictive_final_frequency_mean": 0.30262500000000003,
+      "predictive_observation_frequency_mean": 0.303,
+      "weight_sum": 0.9999999999999999
+    },
+    "R0": {
+      "active_count_distribution": {
+        "0": 0.008,
+        "1": 0.096,
+        "2": 0.384,
+        "3": 0.512
+      },
+      "mechanism_probabilities": {
+        "migration": 0.8000000000000003,
+        "mutation": 0.8000000000000003,
+        "selection": 0.8000000000000003
+      },
+      "minimum_weight": 0.008,
+      "pattern_probabilities": {
+        "000": 0.008,
+        "001": 0.032,
+        "010": 0.032,
+        "011": 0.128,
+        "100": 0.032,
+        "101": 0.128,
+        "110": 0.128,
+        "111": 0.512
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.105,
+      "predictive_final_frequency_mean": 0.48050000000000004,
+      "predictive_observation_frequency_mean": 0.4752,
+      "weight_sum": 1.0000000000000004
+    },
+    "R1": {
+      "active_count_distribution": {
+        "0": 0.125,
+        "1": 0.375,
+        "2": 0.375,
+        "3": 0.125
+      },
+      "mechanism_probabilities": {
+        "migration": 0.5,
+        "mutation": 0.5,
+        "selection": 0.5
+      },
+      "minimum_weight": 0.001953125,
+      "pattern_probabilities": {
+        "000": 0.125,
+        "001": 0.125,
+        "010": 0.125,
+        "011": 0.125,
+        "100": 0.125,
+        "101": 0.125,
+        "110": 0.125,
+        "111": 0.125
+      },
+      "predictive_draws": 200,
+      "predictive_final_boundary_probability": 0.265,
+      "predictive_final_frequency_mean": 0.4325,
+      "predictive_observation_frequency_mean": 0.4296,
+      "weight_sum": 1.0
+    }
+  },
+  "draws": 200,
+  "model_version": "combined_mechanism-0.1",
+  "protocol": "phase1b",
+  "provenance": "synthetic",
+  "seed": 20261210
+}
