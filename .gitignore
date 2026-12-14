@@ -76,13 +76,8 @@ tmp/
 .tmp/
 .ipynb_checkpoints/
 
-# Data: never commit raw or large datasets; keep governance READMEs
-data/raw/**
-!data/raw/README.md
-data/processed/**
-!data/processed/README.md
-data/synthetic/**
-!data/synthetic/README.md
+# Data: small curated datasets, metadata and provenance are committed.
+# Large raw downloads must stay out of git (use download scripts + checksums).
 
 # OS / editor
 .DS_Store

@@ -1,0 +1,45 @@
+{
+  "code_version": "0.1.0",
+  "config": {
+    "allele_copy_count": 60,
+    "baseline_sample_size": 40,
+    "candidate_generations": [
+      40,
+      45,
+      50
+    ],
+    "generations": 50,
+    "initial_copies": 12,
+    "observation_generations": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35
+    ],
+    "ploidy": "haploid",
+    "population_size": 60,
+    "sample_size": 30,
+    "selection_coefficient": 0.03
+  },
+  "coordinates": {
+    "focal_allele": "resistance-associated variant",
+    "generation_unit": "generation"
+  },
+  "created_at": "2026-12-10T12:20:23.041885+00:00",
+  "dataset_id": "example_surveillance",
+  "dependency_versions": {
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4"
+  },
+  "observations_sha256": "2e5d297a24c45b4743776a0f8c98e5415a9bebc9815eab2854526952d8ddce5b",
+  "provenance": "synthetic",
+  "regeneration_command": "cd backend && PYTHONPATH=src .venv/Scripts/python.exe scripts/generate_example_surveillance_dataset.py",
+  "seed": 20260101,
+  "true_generating_hypothesis": "selection",
+  "true_parameters": {
+    "selection_coefficient": 0.03
+  }
+}
