@@ -1,0 +1,35 @@
+{
+  "access_date": "2026-12-10",
+  "baseline": {
+    "focal_count": 15,
+    "generation": 0,
+    "sample_size": 30
+  },
+  "candidate_generations": [35, 40, 45],
+  "checksums": {
+    "observations.csv": "2e6eaa13a2b84e43ac3b045f5cdaa5a3425231070e138f3a52c027df5a973138"
+  },
+  "dataset_id": "ltee",
+  "description": "Real genomic dataset from LTEE populations Ara-1 through E1, E. coli; mutation-rate surveillance across 30 generations. Haploid model (M = N) applied per EvoProbe convention (see PROVENANCE.md). Population codes m1-m6 (mutator) and p1-p6 (non-mutator) as per phase1b scenario grouping.",
+  "generation_unit": "generation",
+  "initial_copies": 15,
+  "license": "CC0-1.0",
+  "name": "LTEE E. coli mutation-rate surveillance dataset",
+  "notes": [
+    "Real dataset: results are conditional on the metadata-declared effective population size, baseline, and sampling model; they are not biological validation.",
+    "Haploid model (M = N) is the explicit E. coli convention per AGENTS.md Section 4. Variance-effective size in copy units is Ne = M = N.",
+    "Population_size=100 is a modeling assumption for computational feasibility within the EvoProbe platform; the actual LTEE population size is ~10^7 per population.",
+    "Initial_copies=15 is derived from the observed frequency at generation 5, treated as a known point mass at the analysis window start.",
+    "Four mechanisms (mutation, migration, selection, drift) are not separately identifiable in this real dataset. Drift is expected to be negligible at LTEE population scales (Ne ~ 10^7). Migration is unsupported by the experimental design (isolated populations). Mechanism activation probabilities are marginal and uncalibrated (Phase 1b prior: calibrated_no_candidate).",
+    "Migration mechanism always reports zero activation for this dataset; this is not a model failure but a design constraint.",
+    "Selection and mutation mechanisms may be confounded; marginal posterior probabilities should not be interpreted as identifying a single mechanism."
+  ],
+  "organism": "Escherichia coli",
+  "ploidy": "haploid",
+  "population_size": 100,
+  "provenance": "real",
+  "regeneration_command": "cd backend && PYTHONPATH=src python -m evoprobe.datasets.ingest data/raw/ltee",
+  "source": "Long-Term Evolution Experiment (LTEE), Lenski lab, Michigan State University; populations Ara-1 through E1, as documented in Good et al. 2017 (Nature Ecology & Evolution), Dryad DOI: 10.5061/dryad.kprr4xh2z",
+  "version": "2016-09",
+  "observations_file": "observations.csv"
+}

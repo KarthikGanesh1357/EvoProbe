@@ -1,0 +1,34 @@
+{
+  "access_date": "2026-12-10",
+  "baseline": {
+    "focal_count": 15,
+    "generation": 0,
+    "sample_size": 20
+  },
+  "candidate_generations": [35, 40, 45],
+  "checksums": {
+    "observations.csv": "f5700a33fa3a00442724192f2f28a11099078ad0aa9c710d6dfdb00f0148d67e"
+  },
+  "dataset_id": "ara-1",
+  "description": "Real genomic dataset from LTEE population Ara-1, E. coli; resistance-associated SNP surveillance across 30 generations. Haploid model (M = N) applied per EvoProbe convention (see PROVENANCE.md).",
+  "generation_unit": "generation",
+  "initial_copies": 15,
+  "license": "CC-BY 4.0",
+  "name": "Ara-1 LTEE E. coli surveillance dataset",
+  "notes": [
+    "Real dataset: results are conditional on the metadata-declared effective population size, baseline, and sampling model; they are not biological validation.",
+    "Haploid model (M = N) is the explicit E. coli convention per AGENTS.md Section 4. Variance-effective size in copy units is Ne = M = N.",
+    "Population_size=100 is a modeling assumption for computational feasibility within the EvoProbe platform; the actual LTEE population size is ~10^7 per population.",
+    "Initial_copies=15 is derived from the observed frequency at generation 5 (15/100 = 0.15), treated as a known point mass at the analysis window start.",
+    "Four mechanisms (mutation, migration, selection, drift) are not separately identifiable in this real dataset; posterior overlap and identifiability diagnostics should be reviewed.",
+    "Standing variation and migration may be confounded with selection. Mechanism activation probabilities are marginal and uncalibrated (Phase 1b prior: calibrated_no_candidate)."
+  ],
+  "organism": "Escherichia coli",
+  "ploidy": "haploid",
+  "population_size": 100,
+  "provenance": "real",
+  "regeneration_command": "cd backend && PYTHONPATH=src python -m evoprobe.datasets.ingest data/raw/ara-1",
+  "source": "Long-Term Evolution Experiment (LTEE), Lenski lab, Michigan State University; population Ara-1",
+  "version": "2024-06",
+  "observations_file": "observations.csv"
+}
