@@ -331,13 +331,15 @@ Dryad archive is excluded by `.dockerignore`.
 
 ### Render
 
-`render.yaml` defines a Blueprint with a Docker web service for the API and a static site
-for the UI:
+`render.yaml` defines a single Docker web service that serves **both** the UI at `/` and
+the API (`/api/v1/*`, `/docs`, `/health`):
 
 1. Push the repository to GitHub.
 2. In Render: **New → Blueprint**, then select the repository.
 3. Set `GEN_AI_API_KEY` in the dashboard (it is marked `sync: false`).
-4. Adjust `EVOPROBE_CORS_ORIGINS` and `VITE_API_BASE_URL` if your service names differ.
+
+Because the UI and API share one origin, no CORS or `VITE_API_BASE_URL` configuration is
+needed; `EVOPROBE_CORS_ORIGINS` remains available for split deployments.
 
 The Render free plan has no persistent disk, so the SQLite agent history resets on deploy
 or restart. Attach a disk (paid instance) mounted at `/app/state` to persist it.
