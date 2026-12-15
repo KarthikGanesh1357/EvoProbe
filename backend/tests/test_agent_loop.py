@@ -95,3 +95,16 @@ def test_conversation_messages_include_system_history_and_turn() -> None:
         "user",
     ]
     assert messages[-1]["content"] == "now"
+
+
+def test_conversation_messages_window_history() -> None:
+    history = [("user", f"message {index}") for index in range(15)]
+    messages = conversation_messages(history, "now")
+    assert len(messages) == 1 + 10 + 1
+    assert messages[1]["content"] == "message 5"
+    assert messages[-1]["content"] == "now"
+
+
+def test_conversation_messages_truncate_long_content() -> None:
+    messages = conversation_messages([("assistant", "x" * 10000)], "now")
+    assert len(str(messages[1]["content"])) == 4000

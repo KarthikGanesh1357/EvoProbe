@@ -21,6 +21,8 @@ SYSTEM_PROMPT = (
 
 MAX_STEPS = 6
 MAX_TOOL_RESULT_CHARS = 6000
+MAX_HISTORY_MESSAGES = 10
+MAX_HISTORY_CHARS = 4000
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,10 +129,17 @@ def run_agent(
 
 
 def conversation_messages(
-    history: Sequence[tuple[str, str]], user_content: str
+    history: Sequence[tuple[str, str]],
+    user_content: str,
+    *,
+    max_history_messages: int = MAX_HISTORY_MESSAGES,
+    max_message_chars: int = MAX_HISTORY_CHARS,
 ) -> list[dict[str, object]]:
-    """Build provider messages from stored (role, content) history plus a new turn."""
+    """Build provider messages from a bounded window of stored history."""
     messages: list[dict[str, object]] = [{"role": "system", "content": SYSTEM_PROMPT}]
-    messages.extend({"role": role, "content": content} for role, content in history)
+    messages.extend(
+        {"role": role, "content": content[:max_message_chars]}
+        for role, content in history[-max_history_messages:]
+    )
     messages.append({"role": "user", "content": user_content})
     return messages
