@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 
 import type { Provenance } from '../lib/api'
+import { Brand } from './Brand'
 import { Icon } from './Icon'
 import { ProvenanceBadge } from './ProvenanceBadge'
 
-export type WorkspaceScreen = 'configuration' | 'results'
+export type WorkspaceScreen = 'datasets' | 'analysis'
 export type RunStatus = 'Not started' | 'Running' | 'Complete'
 
 interface WorkspaceShellProps {
@@ -17,20 +18,21 @@ interface WorkspaceShellProps {
   seed: string
   populationSize: string
   children: ReactNode
+  rightPanel?: ReactNode
 }
 
 const NAV_ITEMS: Array<{
   id: WorkspaceScreen
   label: string
-  icon: 'tune' | 'monitoring'
+  icon: 'science' | 'monitoring'
 }> = [
   {
-    id: 'configuration',
-    label: 'Simulation configuration',
-    icon: 'tune',
+    id: 'datasets',
+    label: 'Curated datasets',
+    icon: 'science',
   },
   {
-    id: 'results',
+    id: 'analysis',
     label: 'Analysis results',
     icon: 'monitoring',
   },
@@ -46,35 +48,13 @@ export function WorkspaceShell({
   seed,
   populationSize,
   children,
+  rightPanel,
 }: WorkspaceShellProps) {
   return (
     <div className="shell">
       <aside className="sidebar">
         <div className="sidebar__top">
-          <div className="brand">
-            <span className="brand__mark" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 17C8 17 9 7 13 7C17 7 16 14 20 14"
-                  stroke="#20D6C2"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M4 10C8 10 10 18 14 18C17.5 18 18 11 20 11"
-                  stroke="#67E8F9"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeDasharray="2 2"
-                />
-                <circle cx="13" cy="7" r="2.2" fill="#F59E0B" />
-              </svg>
-            </span>
-            <span className="brand__text">
-              <span className="brand__name">EvoProbe</span>
-              <span className="brand__subtitle">Evolutionary Surveillance</span>
-            </span>
-          </div>
+          <Brand />
 
           <nav className="sidebar__nav" aria-label="Workspace navigation">
             <span className="sidebar__nav-label">Surveillance workflow</span>
@@ -124,8 +104,8 @@ export function WorkspaceShell({
               <div className="hero__heading">
                 <div className="hero__title-row">
                   <h1>{title}</h1>
-                  {screen === 'results' && (
-                    <span className="mode-label">Demonstration mode</span>
+                  {screen === 'analysis' && (
+                    <span className="mode-label">Research output</span>
                   )}
                 </div>
                 <p>{description}</p>
@@ -140,6 +120,7 @@ export function WorkspaceShell({
 
         <main className="workspace__content">{children}</main>
       </div>
+      {rightPanel ? <aside className="agent-rail">{rightPanel}</aside> : null}
     </div>
   )
 }

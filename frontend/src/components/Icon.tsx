@@ -13,6 +13,11 @@ export type IconName =
   | 'refresh'
   | 'arrowRight'
   | 'spark'
+  | 'history'
+  | 'plus'
+  | 'trash'
+  | 'maximize'
+  | 'minimize'
 
 interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName
@@ -97,6 +102,28 @@ export function Icon({ name, ...props }: IconProps) {
       {name === 'arrowRight' && <path d="M5 12h14M14 7l5 5-5 5" />}
       {name === 'spark' && (
         <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
+      )}
+      {name === 'history' && (
+        <>
+          <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M12 7v5l3 2" />
+        </>
+      )}
+      {name === 'plus' && <path d="M12 5v14M5 12h14" />}
+      {name === 'trash' && (
+        <>
+          <path d="M4 7h16" />
+          <path d="M10 11v6M14 11v6" />
+          <path d="M6 7l1 13h10l1-13" />
+          <path d="M9 7V4h6v3" />
+        </>
+      )}
+      {name === 'maximize' && (
+        <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+      )}
+      {name === 'minimize' && (
+        <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
       )}
     </svg>
   )

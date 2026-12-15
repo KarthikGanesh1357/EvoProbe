@@ -1,14 +1,11 @@
-
-"""Typed API request and response contracts."""
+"""Typed API request and response contracts for the reformed backend."""
 
 from __future__ import annotations
 
-from typing import Any
-
 from pydantic import BaseModel, ConfigDict, Field
 
-from evoprobe.core.provenance import Provenance, RunMetadata
-from evoprobe.inference.hmm import Hypothesis
+from evoprobe.core.provenance import Provenance
+from evoprobe.models import Hypothesis, ParameterScale
 
 
 class HealthResponse(BaseModel):
@@ -26,196 +23,188 @@ class MetaResponse(BaseModel):
     capabilities: list[str]
 
 
-class MapState(BaseModel):
-    """A mapping of parameter values to posterior probabilities."""
-
+class BaselineResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    values: list[float] = Field(default_factory=list)
-    probabilities: list[float] = Field(default_factory=list)
+    generation: int = Field(ge=0)
+    focal_count: int = Field(ge=0)
+    sample_size: int = Field(gt=0)
 
 
-class ParameterEstimates(BaseModel):
-    """Parameter estimates with marginal posterior maps for each evolutionary mechanism."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    selection_coefficient: MapState
-    forward_mutation_rate: MapState
-    backward_mutation_rate: MapState
-    migration_rate: MapState
-    source_frequency: MapState
+class ObservationResponse(BaselineResponse):
+    group: str = Field(default="all", min_length=1)
 
 
-class DatasetRecord(BaseModel):
-    """A dataset record returned by the dataset API endpoints."""
-
+class DatasetSummary(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     dataset_id: str
-    name: str = Field(default="")
-    description: str = Field(default="")
+    name: str
+    description: str = ""
     provenance: Provenance
-    organism: str = "Escherichia coli"
-    ploidy: str = "haploid"
-    population_size: int = Field(default=50, ge=1, le=100)
-    allele_copy_count: int = Field(default=50, ge=1, le=100)
-    initial_copies: int | None = Field(default=None, ge=0)
-    generation_unit: str = "generation"
-    candidate_generations: list[int] = Field(
-        default_factory=list,
-        max_length=8,
-    )
-    observation_count: int = Field(default=0, ge=0)
-    first_generation: int = Field(default=0, ge=0)
-    last_generation: int = Field(default=0, ge=0)
+    organism: str
+    ploidy: str
+    population_size: int
+    allele_copy_count: int
+    initial_copies: int | None
+    group_count: int
+    observation_count: int
+    first_generation: int
+    last_generation: int
+    generation_unit: str
+    candidate_generations: list[int]
     source: str = ""
     license: str = ""
     version: str = ""
     access_date: str = ""
+    has_ground_truth: bool = False
+
+
+class DatasetDetail(DatasetSummary):
+    baseline: BaselineResponse | None = None
+    group_baselines: dict[str, BaselineResponse] = Field(default_factory=dict)
     notes: list[str] = Field(default_factory=list)
+    observations: list[ObservationResponse] = Field(default_factory=list)
 
 
-class DemoAnalyzeRequest(BaseModel):
-    """Interactive synthetic-demo inputs with conservative performance bounds."""
-
-    model_config = ConfigDict(extra="forbid")
-
-    generating_hypothesis: Hypothesis = Hypothesis.selection
-    population_size: int = Field(default=50, ge=1, le=100)
-    initial_copies: int = Field(default=10, ge=0)
-    generations: int = Field(default=60, ge=1, le=120)
-    seed: int = Field(default=0, ge=0)
-    selection_coefficient: float = Field(default=0.02, gt=-1.0)
-    mutation_forward_rate: float = Field(default=0.01, ge=0.0, le=1.0)
-    mutation_backward_rate: float = Field(default=0.01, ge=0.0, le=1.0)
-    migration_rate: float = Field(default=0.1, ge=0.0, le=1.0)
-    source_frequency: float = Field(default=0.5, ge=0.0, le=1.0)
-    observation_generations: list[int] = Field(
-        default_factory=lambda: [5, 10, 15, 20, 25, 30, 35, 40],
-        max_length=25,
-    )
-    sample_size: int = Field(default=25, ge=1, le=100)
-    candidate_generations: list[int] = Field(
-        default_factory=lambda: [45, 50, 55, 60],
-        max_length=8,
-    )
-    future_sample_size: int | None = Field(default=None, ge=1, le=100)
-
-
-class TrajectoryPoint(BaseModel):
-    generation: int
-    focal_copies: int
-    focal_frequency: float
-
-
-class ObservationRecord(BaseModel):
-    generation: int
-    focal_count: int
-    sample_size: int
-    observed_frequency: float
-
-
-class ModelComparisonEntry(BaseModel):
-    hypothesis: Hypothesis
+class ParameterPosteriorResponse(BaseModel):
+    parameters: list[float]
     log_evidence: float
     posterior: float
 
 
-class ParameterGrids(BaseModel):
-    selection: list[float]
-    mutation: list[list[float]]
-    migration: list[list[float]]
-    drift: list[float]
-    model_family_prior: dict[str, float]
-    within_family_prior: str
+class FamilyComparisonResponse(BaseModel):
+    hypothesis: Hypothesis
+    log_evidence: float
+    posterior: float
+    parameter_posteriors: list[ParameterPosteriorResponse]
 
 
-class EIGCandidateResponse(BaseModel):
+class DiagnosticsResponse(BaseModel):
+    entropy_nats: float
+    effective_models: float
+    max_posterior: float
+    max_posterior_hypothesis: Hypothesis
+    runner_up_hypothesis: Hypothesis
+    top_two_margin: float
+    top_two_log_bayes_factor: float
+    prior_sensitivity: dict[str, float]
+    warnings: list[str]
+
+
+class AnalysisRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dataset_id: str
+    family_prior: dict[Hypothesis, float] | None = None
+    scale: ParameterScale = ParameterScale.raw
+    allele_copy_count: int | None = Field(default=None, ge=1, le=1000)
+
+
+class AnalysisResponse(BaseModel):
+    dataset_id: str
+    provenance: Provenance
+    model_version: str
+    code_version: str
+    seed: int | None
+    organism: str
+    ploidy: str
+    population_size: int
+    allele_copy_count: int
+    initial_copies: int
+    initial_generation: int
+    parameter_scale: str
+    groups: int
+    family_prior: dict[str, float]
+    log_marginal: float
+    comparison: list[FamilyComparisonResponse]
+    diagnostics: DiagnosticsResponse
+    warnings: list[str]
+
+
+class SamplingRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dataset_id: str
+    sample_size: int | None = Field(default=None, ge=1, le=1_000_000)
+
+
+class SamplingCandidateResponse(BaseModel):
     generation: int
     eig: float
-    tied_for_maximum: bool
-    near_tied_for_maximum: bool
 
 
-class RecommendationResponse(BaseModel):
-    generation: int
-    eig: float
-    tied_for_maximum: bool
-    near_tied_for_maximum: bool
-    note: str
-
-
-class EIGTolerances(BaseModel):
+class SamplingResponse(BaseModel):
+    dataset_id: str
+    recommended_generation: int
+    sample_size: int
+    candidates: list[SamplingCandidateResponse]
+    tied_generations: list[int]
+    near_tied_generations: list[int]
     tie_tolerance: float
     near_tie_tolerance: float
-    numerical_note: str
-
-
-class DemoAnalyzeResponse(BaseModel):
-    provenance: Provenance
-    run_metadata: RunMetadata
-    input: DemoAnalyzeRequest
-    generating_model: Hypothesis
-    generating_parameters: dict[str, float]
-    latent_trajectory: list[TrajectoryPoint]
-    observations: list[ObservationRecord]
-    model_comparison: list[ModelComparisonEntry]
-    parameter_grids: ParameterGrids
-    eig_candidates: list[EIGCandidateResponse]
-    recommendation: RecommendationResponse
-    eig_tolerances: EIGTolerances
     warnings: list[str]
-    assumptions: list[str]
 
 
-class DatasetAnalysisRequest(BaseModel):
-    """Request for dataset-backed combined mechanism analysis."""
-
+class CombinedAnalysisRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     dataset_id: str
-    candidate_generations: list[int] | None = Field(
-        default=None,
-        max_length=8,
-        description="Candidate future sampling generations",
-    )
-    future_sample_size: int | None = Field(
-        default=None,
-        ge=1,
-        description="Number of individuals to sample at candidate generations",
-    )
+    allele_copy_count: int | None = Field(default=None, ge=1, le=1000)
 
 
-class DatasetAnalysisResponse(BaseModel):
-    """Response from dataset-backed combined mechanism analysis."""
-
-    model_config = ConfigDict(extra="forbid")
-
+class CombinedAnalysisResponse(BaseModel):
+    dataset_id: str
     provenance: Provenance
-    run_metadata: RunMetadata
-    dataset_id: str
-    dataset_name: str
-    generating_model: Hypothesis
-    generating_parameters: dict[str, float]
-    latent_trajectory: list[TrajectoryPoint]
-    observations: list[ObservationRecord]
-    model_comparison: list[ModelComparisonEntry]
+    model_version: str
+    code_version: str
+    seed: int | None
+    allele_copy_count: int
+    groups: int
     mechanism_probabilities: dict[str, float]
-    parameter_estimates: ParameterEstimates
-    posterior_summary: dict[str, float]
-    parameter_summaries: list[dict[str, object]]
-    eig_candidates: list[EIGCandidateResponse]
-    recommendation: RecommendationResponse
-    eig_tolerances: EIGTolerances
+    all_off_posterior: float
+    entropy_nats: float
+    effective_parameterizations: float
+    max_posterior: float
+    max_posterior_parameters: dict[str, float]
     warnings: list[str]
-    assumptions: list[str]
-    input: dict[str, Any] = Field(
-        default_factory=lambda: {
-            "future_sample_size": None,
-            "generations": [],
-            "sample_size": 0,
-            "candidate_generations": [],
-        },
-        description="Input parameters for the analysis run.",
-    )
+
+
+class CreateAgentSessionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str | None = Field(default=None, max_length=200)
+
+
+class AgentToolCallResponse(BaseModel):
+    call_id: str
+    name: str
+    arguments: str
+    result: str
+    ok: bool
+
+
+class AgentMessageResponse(BaseModel):
+    message_id: str
+    role: str
+    content: str
+    tool_calls: list[AgentToolCallResponse]
+    created_at: str
+
+
+class AgentSessionResponse(BaseModel):
+    session_id: str
+    title: str
+    created_at: str
+    updated_at: str
+    message_count: int
+
+
+class AgentSessionDetail(AgentSessionResponse):
+    messages: list[AgentMessageResponse]
+
+
+class SendAgentMessageRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    content: str = Field(min_length=1, max_length=20000)

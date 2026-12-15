@@ -1,64 +1,74 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { runDemoAnalysis, type DemoAnalyzeRequest } from './api'
+import { ApiError, api, streamAgentMessage } from './api'
 
-const REQUEST: DemoAnalyzeRequest = {
-  generating_hypothesis: 'selection',
-  population_size: 50,
-  initial_copies: 10,
-  generations: 60,
-  seed: 0,
-  selection_coefficient: 0.02,
-  mutation_forward_rate: 0.01,
-  mutation_backward_rate: 0.01,
-  migration_rate: 0.1,
-  source_frequency: 0.5,
-  observation_generations: [5, 10, 15, 20, 25, 30, 35, 40],
-  sample_size: 25,
-  candidate_generations: [45, 50, 55, 60],
-  future_sample_size: 25,
-}
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
-describe('runDemoAnalysis', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals()
+describe('api client', () => {
+  it('requests the dataset list', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue({ ok: true, json: () => Promise.resolve([{ dataset_id: 'x' }]) })
+    vi.stubGlobal('fetch', fetchMock)
+    await expect(api.listDatasets()).resolves.toEqual([{ dataset_id: 'x' }])
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/api/v1/datasets'),
+      expect.objectContaining({ headers: { 'Content-Type': 'application/json' } }),
+    )
   })
 
-  it('reports structured validation issues from the backend', async () => {
+  it('surfaces the backend error detail as an ApiError', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
         ok: false,
-        status: 422,
-        json: async () => ({
-          detail: [
-            {
-              loc: ['body', 'candidate_generations'],
-              msg: 'candidate generations must be strictly after the final observation',
-              type: 'value_error',
-            },
-          ],
-        }),
+        status: 404,
+        json: () => Promise.resolve({ detail: 'unknown dataset: x' }),
       }),
     )
+    await expect(api.getDataset('x')).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 404,
+      message: 'unknown dataset: x',
+    })
+    await expect(api.getDataset('x')).rejects.toBeInstanceOf(ApiError)
+  })
+})
 
-    await expect(runDemoAnalysis(REQUEST)).rejects.toThrow(
-      'body.candidate_generations: candidate generations must be strictly after the final observation',
-    )
+describe('agent stream', () => {
+  it('parses SSE events split across network chunks', async () => {
+    const encoder = new TextEncoder()
+    const payload =
+      'data: {"event":"token","data":{"text":"hi"}}\n\n' +
+      'data: {"event":"tool_call","data":{"call_id":"c1","name":"list_datasets","arguments":"{}","ok":true}}\n\n'
+    const cut = payload.indexOf('"text"')
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(encoder.encode(payload.slice(0, cut)))
+        controller.enqueue(encoder.encode(payload.slice(cut)))
+        controller.close()
+      },
+    })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, body }))
+    const events: string[] = []
+    await streamAgentMessage('agt_1', 'hello', (event) => events.push(event.event))
+    expect(events).toEqual(['token', 'tool_call'])
   })
 
-  it('falls back to the HTTP status when the error detail is unusable', async () => {
+  it('throws ApiError when the stream request fails', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
         ok: false,
-        status: 500,
-        json: async () => ({ detail: [{}] }),
+        status: 404,
+        json: () => Promise.resolve({ detail: 'unknown agent session' }),
       }),
     )
-
-    await expect(runDemoAnalysis(REQUEST)).rejects.toThrow(
-      'Request failed: 500 /api/v1/demo/analyze',
-    )
+    await expect(streamAgentMessage('x', 'hi', () => {})).rejects.toMatchObject({
+      status: 404,
+      message: 'unknown agent session',
+    })
   })
 })

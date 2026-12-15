@@ -80,7 +80,11 @@ def main() -> None:
 
     observations_path = OUTPUT / "observations.csv"
     with observations_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["generation", "focal_count", "sample_size"])
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=["generation", "focal_count", "sample_size"],
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
 
@@ -116,7 +120,7 @@ def main() -> None:
         "checksums": {"observations.csv": observations_checksum},
         "seed": SEED,
         "regeneration_command": (
-            "cd backend && PYTHONPATH=src .venv/Scripts/python.exe "
+            "cd backend && PYTHONPATH=src uv run python "
             "scripts/generate_example_surveillance_dataset.py"
         ),
     }

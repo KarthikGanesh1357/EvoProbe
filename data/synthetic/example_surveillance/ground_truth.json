@@ -28,15 +28,15 @@
     "focal_allele": "resistance-associated variant",
     "generation_unit": "generation"
   },
-  "created_at": "2026-12-10T12:20:23.041885+00:00",
+  "created_at": "2026-12-14T03:23:16.215663+00:00",
   "dataset_id": "example_surveillance",
   "dependency_versions": {
     "numpy": "2.5.5",
     "pydantic": "2.14.4"
   },
-  "observations_sha256": "2e5d297a24c45b4743776a0f8c98e5415a9bebc9815eab2854526952d8ddce5b",
+  "observations_sha256": "2ff4e46efe486fc71ea865187127e64a6f5cf2ae98882298721d9be2c114769d",
   "provenance": "synthetic",
-  "regeneration_command": "cd backend && PYTHONPATH=src .venv/Scripts/python.exe scripts/generate_example_surveillance_dataset.py",
+  "regeneration_command": "cd backend && PYTHONPATH=src uv run python scripts/generate_example_surveillance_dataset.py",
   "seed": 20260101,
   "true_generating_hypothesis": "selection",
   "true_parameters": {

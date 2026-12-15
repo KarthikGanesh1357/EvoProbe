@@ -79,6 +79,12 @@ tmp/
 # Data: small curated datasets, metadata and provenance are committed.
 # Large raw downloads must stay out of git (use download scripts + checksums).
 
+# Large source archives are downloaded separately and never committed.
+data/raw/DRYAD-LTEE-purifying-selection-v1/
+
+# Local agent chat database
+.evoprobe/
+
 # OS / editor
 .DS_Store
 Thumbs.db

@@ -301,7 +301,8 @@ class DatasetStore:
                         ) from exc
                     if generation <= 0 or generation > MAX_GENERATION:
                         raise DatasetError(
-                            f"observation row {row_number} generation must be between 1 and {MAX_GENERATION}"
+                            f"observation row {row_number} generation must be "
+                            f"between 1 and {MAX_GENERATION}"
                         )
                     if generation <= previous:
                         raise DatasetError("observation generations must be strictly increasing")
@@ -311,7 +312,8 @@ class DatasetStore:
                         )
                     if focal_count < 0 or focal_count > sample_size:
                         raise DatasetError(
-                            f"observation row {row_number} focal_count must be between 0 and sample_size"
+                            f"observation row {row_number} focal_count must be "
+                            f"between 0 and sample_size"
                         )
                     observations.append(
                         Observation(

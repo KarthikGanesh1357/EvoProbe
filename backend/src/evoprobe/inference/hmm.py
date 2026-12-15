@@ -135,7 +135,7 @@ def binomial_log_pmf(k: int, n: int, p: float) -> float:
     )
 
 
-def logsumexp(values: Sequence | NDArray[np.float64]) -> float:
+def logsumexp(values: Sequence[float] | NDArray[np.float64]) -> float:
     """Stable log-sum-exp for a non-empty sequence or array.
 
     Accepts either a Python sequence of floats or a 1-D NumPy array.
@@ -143,14 +143,14 @@ def logsumexp(values: Sequence | NDArray[np.float64]) -> float:
     values = np.asarray(values, dtype=np.float64)
     if values.size == 0:
         raise ValueError("values must not be empty")
-    maxima = values.max()
+    maxima = float(np.max(values))
     if np.isinf(maxima) and maxima < 0:
         return -math.inf
     shifted = values - maxima
     # Avoid overflow: if all values are -inf, return -inf
     if not np.any(np.isfinite(shifted)):
         return -math.inf
-    return maxima + math.log(np.exp(shifted).sum())
+    return maxima + math.log(float(np.exp(shifted).sum()))
 
 
 def forward_filter(
@@ -231,7 +231,8 @@ def forward_filter_from_distribution(
     total = float(initial_probabilities.sum())
     if total <= 0.0:
         empty = np.zeros(m + 1, dtype=np.float64)
-        return FilterResult(-math.inf, empty, series.observations[0].generation if series.observations else 0)
+        last = series.observations[0].generation if series.observations else 0
+        return FilterResult(-math.inf, empty, last)
     initial_probabilities /= total
     log_likelihood = 0.0
     previous_generation = initial_generation

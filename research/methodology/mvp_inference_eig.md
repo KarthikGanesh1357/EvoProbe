@@ -1,7 +1,8 @@
 # MVP Bayesian Inference and EIG (Synthetic Demonstration)
 
-Status: implemented for the synthetic MVP; not validated for real data or real-world
-surveillance.
+Status: superseded. Inference and model comparison are documented in
+`model_comparison_diagnostics.md`, and EIG in `expected_information_gain.md`. This note
+is kept as the record of the original synthetic MVP specification.
 
 ## 1. Biological question
 

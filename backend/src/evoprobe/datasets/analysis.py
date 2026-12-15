@@ -59,7 +59,9 @@ PARAMETER_NAMES = (
 SCIENTIFIC_ASSUMPTIONS: tuple[str, ...] = (
     "The population is haploid with M = population_size; population_size is the "
     "analysis-window allele-copy count, not census size.",
-    "Mutation, migration and selection are independently switchable mechanisms inside one combined kernel. Genetic drift is always present in the finite-population Wright-Fisher kernel. "
+    "Mutation, migration and selection are independently switchable mechanisms "
+    "inside one combined kernel. Genetic drift is always present in the "
+    "finite-population Wright-Fisher kernel. "
     "mutually exclusive biological causes.",
     "Mechanism probabilities are marginal activation probabilities, not probabilities "
     "that a mechanism is the sole cause.",

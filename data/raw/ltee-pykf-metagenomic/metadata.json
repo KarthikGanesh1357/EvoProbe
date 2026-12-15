@@ -1,0 +1,94 @@
+{
+  "access_date": "2026-12-14",
+  "candidate_generations": [
+    45500,
+    46000,
+    46500
+  ],
+  "checksums": {
+    "observations.csv": "0f6ceaed119e1dfd1506ed4139d44cc532c2dff71136c59cff2e57a2f887d059"
+  },
+  "dataset_id": "ltee-pykf-metagenomic",
+  "description": "Per-population metagenomic allele counts for pykF across LTEE populations, curated from the Dryad archive doi:10.5061/dryad.kprr4xh2z.",
+  "generation_unit": "LTEE generation",
+  "group_baselines": {
+    "m1": {
+      "focal_count": 182,
+      "generation": 5000,
+      "sample_size": 182
+    },
+    "m2": {
+      "focal_count": 2,
+      "generation": 500,
+      "sample_size": 28
+    },
+    "m3": {
+      "focal_count": 65,
+      "generation": 1000,
+      "sample_size": 69
+    },
+    "m4": {
+      "focal_count": 31,
+      "generation": 500,
+      "sample_size": 32
+    },
+    "m5": {
+      "focal_count": 4,
+      "generation": 34500,
+      "sample_size": 38
+    },
+    "m6": {
+      "focal_count": 14,
+      "generation": 500,
+      "sample_size": 41
+    },
+    "p1": {
+      "focal_count": 2,
+      "generation": 1000,
+      "sample_size": 41
+    },
+    "p2": {
+      "focal_count": 21,
+      "generation": 500,
+      "sample_size": 27
+    },
+    "p3": {
+      "focal_count": 23,
+      "generation": 1500,
+      "sample_size": 24
+    },
+    "p4": {
+      "focal_count": 92,
+      "generation": 500,
+      "sample_size": 138
+    },
+    "p5": {
+      "focal_count": 2,
+      "generation": 1000,
+      "sample_size": 22
+    },
+    "p6": {
+      "focal_count": 94,
+      "generation": 500,
+      "sample_size": 103
+    }
+  },
+  "initial_copies": 72,
+  "license": "CC0-1.0",
+  "name": "LTEE metagenomic time courses, focal gene pykF",
+  "notes": [
+    "Real data: exploratory results are conditional on modeled M, per-group baselines, and the binomial sampling approximation.",
+    "M = population_size = 100 is a computational modeling choice; the LTEE populations contain ~10^7 cells.",
+    "Group labels are the source archive's codes (m1-m6, p1-p6); no mapping to named LTEE populations is asserted.",
+    "Populations share an ancestor, so conditional-independence across groups is an approximation."
+  ],
+  "observations_file": "observations.csv",
+  "organism": "Escherichia coli",
+  "ploidy": "haploid",
+  "population_size": 100,
+  "provenance": "real",
+  "regeneration_command": "cd backend && uv run python scripts/curate_ltee_metagenomic.py --gene pykF --m 100",
+  "seed": null,
+  "source": "Dryad doi:10.5061/dryad.kprr4xh2z, v2 (published 2020-09-02); Maddamsetti R., Grant N.A. (2020) Divergent evolution of mutation rates and biases in the long-term evolution experiment with Escherichia coli. Genome Biology and Evolution, doi:10.1093/gbe/evaa178",
+  "version": "Dryad v2"
+}
