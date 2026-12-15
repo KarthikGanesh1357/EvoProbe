@@ -16,6 +16,13 @@ def test_health() -> None:
     assert response.json()["status"] == "ok"
 
 
+def test_root_points_at_docs_and_health() -> None:
+    body = client.get("/").json()
+    assert body["docs"] == "/docs"
+    assert body["health"] == "/health"
+    assert body["datasets"] == "/api/v1/datasets"
+
+
 def test_meta_declares_not_scientifically_ready() -> None:
     body = client.get("/api/v1/meta").json()
     assert body["scientific_ready"] is False
