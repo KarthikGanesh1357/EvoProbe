@@ -11,11 +11,13 @@ import json
 import os
 from collections.abc import Iterator
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 from evoprobe import __version__
 from evoprobe.agent.loop import (
@@ -162,9 +164,39 @@ StoreDep = Annotated[AgentSessionStore, Depends(get_agent_store)]
 RuntimeDep = Annotated[AgentRuntime, Depends(get_agent_runtime)]
 
 
-@app.get("/")
-def root() -> dict[str, str]:
-    """Service discovery for the API root."""
+def _static_directory() -> Path | None:
+    """Return the built frontend directory when one is present."""
+    configured = os.environ.get("EVOPROBE_STATIC_DIR")
+    candidate = (
+        Path(configured)
+        if configured
+        else Path(__file__).resolve().parents[3] / "static"
+    )
+    return candidate if (candidate / "index.html").is_file() else None
+
+
+STATIC_DIR = _static_directory()
+
+
+def _mount_frontend(application: FastAPI, directory: Path) -> None:
+    """Serve a built SPA at the root with a client-side-routing fallback."""
+    application.mount(
+        "/assets", StaticFiles(directory=directory / "assets"), name="assets"
+    )
+
+    @application.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str) -> FileResponse:
+        candidate = directory / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(directory / "index.html")
+
+
+@app.get("/", response_model=None)
+def root() -> dict[str, str] | FileResponse:
+    """Serve the UI when bundled, otherwise report service discovery."""
+    if STATIC_DIR is not None:
+        return FileResponse(STATIC_DIR / "index.html")
     return {
         "service": "EvoProbe API",
         "version": __version__,
@@ -341,3 +373,8 @@ def send_agent_message(
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+if STATIC_DIR is not None:
+    # Registered last so the SPA fallback never shadows API routes.
+    _mount_frontend(app, STATIC_DIR)

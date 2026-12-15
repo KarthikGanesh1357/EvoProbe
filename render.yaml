@@ -1,8 +1,9 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 # Deploy with: Dashboard -> New -> Blueprint -> point at this repository.
+# One Docker web service serves both the UI (/) and the API (/api, /docs, /health).
 services:
   - type: web
-    name: evoprobe-api
+    name: evoprobe
     runtime: docker
     plan: free
     region: oregon
@@ -16,18 +17,7 @@ services:
         value: openai/gpt-oss-120b
       - key: GEN_AI_BASE_URL
         value: https://api.groq.com/openai/v1
-      - key: EVOPROBE_CORS_ORIGINS
-        value: https://evoprobe-ui.onrender.com
       - key: EVOPROBE_DATA_ROOT
         value: /app/data
       - key: EVOPROBE_AGENT_DB
         value: /app/state/agent.sqlite3
-
-  - type: web
-    name: evoprobe-ui
-    runtime: static
-    buildCommand: cd frontend && npm ci && npm run build
-    staticPublishPath: ./frontend/dist
-    envVars:
-      - key: VITE_API_BASE_URL
-        value: https://evoprobe-api.onrender.com

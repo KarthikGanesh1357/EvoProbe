@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -21,6 +23,23 @@ def test_root_points_at_docs_and_health() -> None:
     assert body["docs"] == "/docs"
     assert body["health"] == "/health"
     assert body["datasets"] == "/api/v1/datasets"
+
+
+def test_spa_mount_serves_index_and_assets(tmp_path: Path) -> None:
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from evoprobe.api.main import _mount_frontend
+
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "index.html").write_text("<html>ui</html>", encoding="utf-8")
+    (tmp_path / "assets" / "app.js").write_text("console.log('x')", encoding="utf-8")
+    application = FastAPI()
+    _mount_frontend(application, tmp_path)
+    spa_client = TestClient(application)
+    assert spa_client.get("/assets/app.js").text == "console.log('x')"
+    assert "ui" in spa_client.get("/").text
+    assert "ui" in spa_client.get("/some/client/route").text
 
 
 def test_meta_declares_not_scientifically_ready() -> None:
