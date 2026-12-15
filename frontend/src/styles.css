@@ -3324,3 +3324,20 @@ p {
     padding: 12px;
   }
 }
+
+/* --- Hide scrollbars in the agent panel (scrolling still works) --- */
+
+.agent-rail,
+.chat__log,
+.markdown .md-table-wrap,
+.markdown pre {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.agent-rail::-webkit-scrollbar,
+.chat__log::-webkit-scrollbar,
+.markdown .md-table-wrap::-webkit-scrollbar,
+.markdown pre::-webkit-scrollbar {
+  display: none;
+}
