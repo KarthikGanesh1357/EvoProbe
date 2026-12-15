@@ -132,6 +132,59 @@ def _optional_int(arguments: Mapping[str, object], name: str) -> int | None:
     return value
 
 
+PREVIEW_OBSERVATIONS = 5
+TOP_PARAMETERIZATIONS = 2
+
+
+def _compact_dataset(detail: dict[str, object]) -> dict[str, object]:
+    """Keep dataset context small enough for low-TPM models."""
+    observations = detail.get("observations")
+    if not isinstance(observations, list):
+        return detail
+    preview = observations[:PREVIEW_OBSERVATIONS] + observations[-PREVIEW_OBSERVATIONS:]
+    return {
+        **detail,
+        "observations": preview,
+        "observations_note": (
+            f"{len(observations)} observations total; showing the first and last "
+            f"{PREVIEW_OBSERVATIONS}. Use aggregate fields (counts, groups, "
+            f"baselines) instead of raw rows."
+        ),
+    }
+
+
+def _compact_analysis(result: dict[str, object]) -> dict[str, object]:
+    """Keep the posterior summary but trim per-family parameter detail."""
+    comparison = result.get("comparison")
+    if not isinstance(comparison, list):
+        return result
+    compact: list[object] = []
+    for entry in comparison:
+        if not isinstance(entry, dict):
+            compact.append(entry)
+            continue
+        entries = entry.get("parameter_posteriors")
+        top: list[object] = []
+        if isinstance(entries, list):
+            top = sorted(
+                entries,
+                key=lambda item: float(item.get("posterior", 0.0))
+                if isinstance(item, dict)
+                else 0.0,
+                reverse=True,
+            )[:TOP_PARAMETERIZATIONS]
+        compact.append(
+            {
+                **entry,
+                "parameter_posteriors": top,
+                "parameter_posteriors_note": (
+                    f"top {TOP_PARAMETERIZATIONS} parameterizations shown"
+                ),
+            }
+        )
+    return {**result, "comparison": compact}
+
+
 def dispatch_tool(name: str, arguments: Mapping[str, object]) -> object:
     """Execute one tool call and return its JSON-serializable result."""
     match name:
@@ -140,13 +193,15 @@ def dispatch_tool(name: str, arguments: Mapping[str, object]) -> object:
             return service.list_datasets()
         case "get_dataset":
             _require_keys(arguments, {"dataset_id"})
-            return service.get_dataset(_string(arguments, "dataset_id"))
+            return _compact_dataset(service.get_dataset(_string(arguments, "dataset_id")))
         case "analyze_dataset_families":
             _require_keys(arguments, {"dataset_id", "scale", "allele_copy_count"})
-            return service.analyze_dataset_families(
-                _string(arguments, "dataset_id"),
-                scale=_string(arguments, "scale", default="raw"),
-                allele_copy_count=_optional_int(arguments, "allele_copy_count"),
+            return _compact_analysis(
+                service.analyze_dataset_families(
+                    _string(arguments, "dataset_id"),
+                    scale=_string(arguments, "scale", default="raw"),
+                    allele_copy_count=_optional_int(arguments, "allele_copy_count"),
+                )
             )
         case "recommend_next_sampling":
             _require_keys(arguments, {"dataset_id", "sample_size"})
