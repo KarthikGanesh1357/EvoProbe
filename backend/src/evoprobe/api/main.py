@@ -162,6 +162,18 @@ StoreDep = Annotated[AgentSessionStore, Depends(get_agent_store)]
 RuntimeDep = Annotated[AgentRuntime, Depends(get_agent_runtime)]
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    """Service discovery for the API root."""
+    return {
+        "service": "EvoProbe API",
+        "version": __version__,
+        "docs": "/docs",
+        "health": "/health",
+        "datasets": "/api/v1/datasets",
+    }
+
+
 @app.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     return HealthResponse(status="ok", version=__version__)
