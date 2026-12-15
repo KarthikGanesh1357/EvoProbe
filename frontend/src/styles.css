@@ -2906,10 +2906,15 @@ p {
   min-height: 0;
   overflow-y: auto;
   overflow-x: clip;
+  direction: rtl;
+  padding: 2px;
+}
+
+.chat__log-inner {
+  direction: ltr;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 2px;
 }
 
 .chat__message {

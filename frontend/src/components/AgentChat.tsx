@@ -278,7 +278,8 @@ export function AgentChat() {
       </aside>
 
       <div className="chat__log" aria-live="polite" ref={logRef}>
-        {messages.map((message) => (
+        <div className="chat__log-inner">
+          {messages.map((message) => (
           <article
             key={message.message_id}
             className={`chat__message chat__message--${message.role}`}
@@ -316,6 +317,7 @@ export function AgentChat() {
             )}
           </article>
         )}
+        </div>
       </div>
 
       {error && <p className="chat__error">{error}</p>}
