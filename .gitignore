@@ -82,6 +82,9 @@ tmp/
 # Large source archives are downloaded separately and never committed.
 data/raw/DRYAD-LTEE-purifying-selection-v1/
 
+# Local agent chat database
+.evoprobe/
+
 # OS / editor
 .DS_Store
 Thumbs.db
