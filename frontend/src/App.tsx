@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-import { DemoPage } from './DemoPage'
+import { Workspace } from './Workspace'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -11,7 +11,7 @@ const queryClient = new QueryClient({
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <DemoPage />
+      <Workspace />
     </QueryClientProvider>
   )
 }
