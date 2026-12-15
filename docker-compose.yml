@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - backend/.env
+    environment:
+      GEN_AI_MODEL: ${GEN_AI_MODEL:-openai/gpt-oss-120b}
+      GEN_AI_BASE_URL: ${GEN_AI_BASE_URL:-https://api.groq.com/openai/v1}
+      EVOPROBE_CORS_ORIGINS: ${EVOPROBE_CORS_ORIGINS:-http://localhost:5173}
+    volumes:
+      - agent-state:/app/state
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  agent-state:

@@ -26,8 +26,11 @@ backend/
 ├── pyproject.toml
 ├── src/evoprobe/
 │   ├── core/              # provenance, deterministic seeding, shared contracts
+│   ├── data/              # canonical dataset schema and integrity-checked registry
+│   ├── models/            # transition kernels and fixed parameter grids
+│   ├── inference/         # filter, model comparison, diagnostics, dataset analysis
+│   ├── sampling/          # exact expected information gain and recommendation
 │   ├── simulation/        # drift, selection, mutation, migration
-│   ├── inference/         # likelihoods, priors, posteriors, comparison
 │   ├── adaptive_sampling/ # exact EIG and candidate recommendation
 │   └── api/               # FastAPI transport layer
 └── tests/                 # unit, property-based, API tests

@@ -314,6 +314,34 @@ manifests. Large datasets and generated outputs are not committed.
 - [ ] Prior-sensitivity and richer identifiability diagnostics.
 - [ ] Real-data integration and separate validation protocol.
 
+## Deployment
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+- API: `http://localhost:8000`
+- UI: `http://localhost:5173`
+
+The backend reads `GEN_AI_API_KEY` from `backend/.env`, and agent chat sessions persist in
+the `agent-state` volume. The API image includes the curated `data/` directory; the large
+Dryad archive is excluded by `.dockerignore`.
+
+### Render
+
+`render.yaml` defines a Blueprint with a Docker web service for the API and a static site
+for the UI:
+
+1. Push the repository to GitHub.
+2. In Render: **New → Blueprint**, then select the repository.
+3. Set `GEN_AI_API_KEY` in the dashboard (it is marked `sync: false`).
+4. Adjust `EVOPROBE_CORS_ORIGINS` and `VITE_API_BASE_URL` if your service names differ.
+
+The Render free plan has no persistent disk, so the SQLite agent history resets on deploy
+or restart. Attach a disk (paid instance) mounted at `/app/state` to persist it.
+
 ## License
 
 No license file is currently included. Add an explicit license before distributing or
