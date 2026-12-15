@@ -342,6 +342,22 @@ for the UI:
 The Render free plan has no persistent disk, so the SQLite agent history resets on deploy
 or restart. Attach a disk (paid instance) mounted at `/app/state` to persist it.
 
+### CI/CD (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main`:
+
+| Job | What it does |
+|-----|--------------|
+| `secrets` | gitleaks scan of the full git history |
+| `backend` | ruff, mypy, and the pytest suite (including the MCP extra) |
+| `frontend` | eslint, tsc, vitest, and the production build |
+| `docker` | builds both images with Buildx layer caching |
+| `deploy` | on `main` only: triggers the Render deploy hook |
+
+Deployment requires the repository secret `RENDER_DEPLOY_HOOK` (Render service →
+Settings → Deploy Hook). Without it the deploy job warns and skips. The Render static
+site redeploys automatically from the connected branch.
+
 ## License
 
 No license file is currently included. Add an explicit license before distributing or
